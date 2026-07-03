@@ -46,6 +46,16 @@ export default function ContactPage() {
       }
       return data;
     },
+    onSuccess: () => {
+      // GA4 conversion: enquiry submitted
+      const w = window as unknown as {
+        gtag?: (...args: unknown[]) => void;
+      };
+      w.gtag?.("event", "generate_lead", {
+        form: "contact_enquiry",
+        journey: journey?.slug ?? "general",
+      });
+    },
   });
 
   const handleSubmit = (e: React.FormEvent) => {
