@@ -40,8 +40,24 @@ export default function JourneyDetailPage() {
   }
 
   const contactLink = `/contact?journey=${journey.slug}`;
+  const seoTitle = journey.seoTitle || journey.title;
 
   const metaDescription = `${journey.subtitle} — ${journey.days}-day tailor-made Tanzania safari (${journey.parks.join(", ")}). ${journey.tagline} From ${journey.priceRange}.`;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://junglethrill.africa/" },
+      { "@type": "ListItem", position: 2, name: "Journeys", item: "https://junglethrill.africa/journeys" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: seoTitle,
+        item: canonicalFor(`/journeys/${journey.slug}`),
+      },
+    ],
+  };
 
   const journeyJsonLd = {
     "@context": "https://schema.org",
@@ -65,12 +81,12 @@ export default function JourneyDetailPage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title={`${journey.title} — ${journey.days}-Day Tanzania Safari`}
+        title={`${seoTitle} · ${journey.days} Days`}
         description={metaDescription}
         path={`/journeys/${journey.slug}`}
         image={journey.heroImage}
         type="article"
-        jsonLd={journeyJsonLd}
+        jsonLd={[journeyJsonLd, breadcrumbJsonLd]}
       />
       <Navbar />
       <WhatsAppButton />
@@ -93,10 +109,10 @@ export default function JourneyDetailPage() {
             <ArrowLeft size={14} /> All Journeys
           </Link>
           <p className="text-gold text-sm tracking-[0.25em] uppercase mb-3">
-            {journey.subtitle}
+            {journey.title} · {journey.subtitle}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.05] mb-5">
-            {journey.title}
+            {seoTitle}
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-cream/70 text-sm">
             <span className="inline-flex items-center gap-2">

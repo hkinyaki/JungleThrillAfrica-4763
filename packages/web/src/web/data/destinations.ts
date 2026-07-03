@@ -13,6 +13,8 @@ export interface Destination {
   name: string;
   shortName: string;
   tagline: string;
+  /** Complete-thought meta description, 150–160 chars, for search snippets. */
+  metaDescription: string;
   intro: string;
   highlights: string[];
   bestTime: string;
@@ -31,6 +33,8 @@ export const destinations: Destination[] = [
     name: "Serengeti National Park",
     shortName: "Serengeti",
     tagline: "Endless plains, endless wonder",
+    metaDescription:
+      "The Serengeti is the heart of the Great Migration — endless plains, world-class big-cat viewing and golden skies. Plan your tailor-made Tanzania safari with me.",
     intro:
       "The Serengeti is the one everyone dreams of, and somehow it still exceeds the dream. Plains that run further than your eye can follow, skies that turn gold at dusk, and the constant low drama of predators and prey. This is where the Great Migration moves, where lions sprawl in the open, and where the silence feels enormous.",
     highlights: [
@@ -94,6 +98,8 @@ export const destinations: Destination[] = [
     name: "Ngorongoro Crater",
     shortName: "Ngorongoro",
     tagline: "The world's largest caldera",
+    metaDescription:
+      "Ngorongoro Crater is a vast collapsed volcano where you can realistically see the Big Five in one morning. Let me plan your tailor-made Tanzania safari here.",
     intro:
       "Imagine a collapsed volcano so vast it holds its own ecosystem inside — grasslands, a soda lake, forest, and tens of thousands of animals living within the crater walls. Ngorongoro is one of the few places on earth you can realistically see the Big Five in a single morning. Standing on the rim looking down is a moment you don't forget.",
     highlights: [
@@ -157,6 +163,8 @@ export const destinations: Destination[] = [
     name: "Tarangire National Park",
     shortName: "Tarangire",
     tagline: "Baobabs, elephants, solitude",
+    metaDescription:
+      "Tarangire National Park means ancient baobabs and huge dry-season elephant herds, with far fewer crowds. Let me plan your peaceful tailor-made Tanzania safari.",
     intro:
       "Tarangire is the one I quietly love. Ancient baobab trees stand like sentinels over the landscape, and in the dry season the elephant herds gather here in numbers that take your breath away. It's far less crowded than the famous parks, which means more space, more peace, and a wilder feeling under your boots.",
     highlights: [
@@ -220,6 +228,8 @@ export const destinations: Destination[] = [
     name: "Ruaha National Park",
     shortName: "Ruaha",
     tagline: "Wild, remote, untouched",
+    metaDescription:
+      "Ruaha National Park is Tanzania's largest and least-visited park — raw, remote and rich in lion. Plan a truly wild tailor-made southern safari with me.",
     intro:
       "Ruaha is my hidden favorite — Tanzania's largest national park and one of its least visited. Down in the rugged south, the landscape is raw and beautiful: the Great Ruaha River carving through baobab-studded hills, big prides of lion, and a genuine sense of being somewhere few people ever reach. This is safari for those who want the real thing.",
     highlights: [
@@ -290,6 +300,8 @@ export const destinations: Destination[] = [
     name: "Nyerere National Park",
     shortName: "Nyerere",
     tagline: "Rivers, boats, and a different kind of wild",
+    metaDescription:
+      "Nyerere National Park offers boat and walking safaris along the Rufiji River, far off the beaten path. Let me plan your tailor-made Tanzania safari here.",
     intro:
       "Formerly part of the Selous, Nyerere is enormous, watery, and wonderfully different. Here safari isn't only about the game drive — you explore by boat along the Rufiji River, and on foot with an armed guide. Hippos, crocs, fish eagles, and elephants on the banks. It's off the beaten path and all the better for it.",
     highlights: [
@@ -315,6 +327,8 @@ export const destinations: Destination[] = [
     name: "Zanzibar",
     shortName: "Zanzibar",
     tagline: "Turquoise water, spice, and slow days",
+    metaDescription:
+      "Zanzibar is the perfect exhale after safari — turquoise water, white sand and the spiced history of Stone Town. Let me plan your slow Tanzania beach finale.",
     intro:
       "After the dust and adrenaline of safari, Zanzibar is the exhale. Warm turquoise water, powder-white sand, dhows leaning into the breeze, and the spiced, salt-air history of Stone Town. It's the perfect way to end a journey — a few slow days to let everything you've seen settle in.",
     highlights: [

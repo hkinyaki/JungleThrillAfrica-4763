@@ -61,13 +61,30 @@ export default function DestinationDetailPage() {
         }
       : null;
 
-  const jsonLd = faqJsonLd ? [destJsonLd, faqJsonLd] : destJsonLd;
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://junglethrill.africa/" },
+      { "@type": "ListItem", position: 2, name: "Destinations", item: "https://junglethrill.africa/destinations" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: dest.name,
+        item: canonicalFor(`/destinations/${dest.slug}`),
+      },
+    ],
+  };
+
+  const jsonLd = faqJsonLd
+    ? [destJsonLd, faqJsonLd, breadcrumbJsonLd]
+    : [destJsonLd, breadcrumbJsonLd];
 
   return (
     <div className="min-h-screen bg-dark">
       <Seo
         title={`${dest.shortName} Safari — ${dest.tagline}`}
-        description={`${dest.intro.slice(0, 155)}`}
+        description={dest.metaDescription}
         path={`/destinations/${dest.slug}`}
         image={dest.heroImage}
         type="article"

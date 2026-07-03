@@ -1,23 +1,21 @@
-# JTA Website Build — Task Tracker
-
-## Status: IN PROGRESS
+# Track 2 SEO code edits — progress
 
 ## Done
-- [x] Project initialized
-- [x] Images sourced and copied to public/images
-- [x] Design system documented
+- [x] Journey `seoTitle` field added to interface + all 12 populated
+- [x] journeys/[slug].tsx: keyword-led doc title + H1, emotional name→eyebrow, BreadcrumbList JSON-LD
+- [x] destinations.ts: added metaDescription field to interface
 
-## In Progress
-- [ ] Write styles.css with brand colors
-- [ ] Write components: Navbar, Footer, WhatsApp button
-- [ ] Write pages: Home, About, Contact
-- [ ] Wire up app.tsx with routes
-- [ ] Build & test
+## In progress
+- [ ] destinations.ts: write 6 metaDescription values (150–160 chars, complete thought)
+- [ ] destinations/[slug].tsx: use metaDescription instead of intro.slice(0,155); add BreadcrumbList
+- [ ] guides/[slug].tsx: add BreadcrumbList
 
-## Key Details
-- WhatsApp: +255 655 260925
-- Email: enquiries@junglethrill.africa
-- Gold: #C5975B
-- Fonts: Playfair Display + Lato
-- Remove RunableBadge
-- All copy from v2 rewrite doc
+## Then
+- [ ] tsc --noEmit = 0
+- [ ] oxlint src/web --deny-warnings clean
+- [ ] rm -rf dist && vite build prerenders all routes
+- [ ] verify breadcrumb/metas in dist HTML
+- [ ] commit + push, tell Hugo to republish
+
+## Deferred (need Hugo input)
+- sameAs on Person (IG/FB handles), GA4 tag (G-XXXX), content cluster guides

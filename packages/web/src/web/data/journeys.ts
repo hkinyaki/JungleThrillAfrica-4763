@@ -81,6 +81,7 @@ export interface Journey {
   slug: string;
   title: string; // emotional title
   subtitle: string; // clear descriptor
+  seoTitle?: string; // keyword-led title/H1 for search (emotional name moves to subtitle)
   tagline: string; // short line for card
   days: number;
   parks: string[]; // revealed on detail page only
@@ -116,6 +117,7 @@ export const journeys: Journey[] = [
     slug: "two-of-us-finally-alone",
     title: "Two of Us, Finally Alone",
     subtitle: "The Honeymoon",
+    seoTitle: "Tanzania Honeymoon Safari",
     tagline: "Wild mornings, golden sunsets, and just the two of you.",
     days: 14,
     parks: ["Ngorongoro", "Serengeti", "Zanzibar"],
@@ -152,6 +154,7 @@ export const journeys: Journey[] = [
     slug: "still-wild-about-you",
     title: "Still Wild About You",
     subtitle: "The Anniversary",
+    seoTitle: "Tanzania Anniversary Safari",
     tagline: "Celebrate the years with a journey you'll never forget.",
     days: 12,
     parks: ["Tarangire", "Serengeti", "Zanzibar"],
@@ -188,6 +191,7 @@ export const journeys: Journey[] = [
     slug: "wild-hearts-little-feet",
     title: "Wild Hearts, Little Feet",
     subtitle: "The Family Safari",
+    seoTitle: "Tanzania Family Safari with Kids",
     tagline: "Wonder in their eyes, memories for all of you.",
     days: 12,
     parks: ["Tarangire", "Ngorongoro", "Serengeti"],
@@ -224,6 +228,7 @@ export const journeys: Journey[] = [
     slug: "just-me-and-the-horizon",
     title: "Just Me and the Horizon",
     subtitle: "The Solo Journey",
+    seoTitle: "Solo Safari in Tanzania",
     tagline: "Space, freedom, and the wild all to yourself.",
     days: 12,
     parks: ["Nyerere", "Ruaha", "Zanzibar"],
@@ -260,6 +265,7 @@ export const journeys: Journey[] = [
     slug: "through-your-lens",
     title: "Through Your Lens",
     subtitle: "The Photographer's Safari",
+    seoTitle: "Photographic Safari Tanzania",
     tagline: "The light, the action, the once-in-a-lifetime frame.",
     days: 14,
     parks: ["Serengeti", "Ngorongoro", "Tarangire"],
@@ -296,6 +302,7 @@ export const journeys: Journey[] = [
     slug: "the-whole-crew",
     title: "The Whole Crew",
     subtitle: "The Friends' Reunion",
+    seoTitle: "Tanzania Group Safari for Friends",
     tagline: "Big adventure, big laughs, all of you together.",
     days: 12,
     parks: ["Tarangire", "Serengeti", "Zanzibar"],
@@ -332,6 +339,7 @@ export const journeys: Journey[] = [
     slug: "see-it-all",
     title: "See It All",
     subtitle: "The Grand Adventure",
+    seoTitle: "Grand Tanzania Safari Adventure",
     tagline: "The full sweep of Tanzania, north to south to sea.",
     days: 18,
     parks: ["Tarangire", "Ngorongoro", "Serengeti", "Ruaha", "Zanzibar"],
@@ -380,6 +388,7 @@ export const journeys: Journey[] = [
     slug: "your-first-time",
     title: "Your First Time",
     subtitle: "The First Safari",
+    seoTitle: "First-Time Safari in Tanzania",
     tagline: "Everything you dreamed Africa would be.",
     days: 12,
     parks: ["Tarangire", "Ngorongoro", "Serengeti"],
@@ -416,6 +425,7 @@ export const journeys: Journey[] = [
     slug: "find-your-quiet",
     title: "Find Your Quiet",
     subtitle: "The Reconnection",
+    seoTitle: "Quiet Wilderness Safari, Southern Tanzania",
     tagline: "Step away from the noise. Find the wild, and yourself.",
     days: 12,
     parks: ["Ruaha", "Nyerere", "Zanzibar"],
@@ -452,6 +462,7 @@ export const journeys: Journey[] = [
     slug: "room-to-breathe",
     title: "Room to Breathe",
     subtitle: "A Journey to Reset",
+    seoTitle: "Tanzania Safari Retreat to Reset",
     tagline: "Slow days, wide skies, and space for whatever you're carrying.",
     days: 13,
     parks: ["Ngorongoro", "Serengeti", "Zanzibar"],
@@ -488,6 +499,7 @@ export const journeys: Journey[] = [
     slug: "for-the-seasoned",
     title: "For the Seasoned",
     subtitle: "The Connoisseur's Safari",
+    seoTitle: "Luxury Tanzania Safari for Seasoned Travellers",
     tagline: "For those who've been, and want to go deeper.",
     days: 14,
     parks: ["Ruaha", "Nyerere", "Serengeti"],
@@ -524,6 +536,7 @@ export const journeys: Journey[] = [
     slug: "more-than-the-wild",
     title: "More Than the Wild",
     subtitle: "The Culture & Wildlife Journey",
+    seoTitle: "Tanzania Culture and Wildlife Safari",
     tagline: "The animals, the people, the living heart of Tanzania.",
     days: 13,
     parks: ["Tarangire", "Ngorongoro", "Serengeti", "Zanzibar"],
