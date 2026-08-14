@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { useSearch } from "wouter";
 import { useMutation } from "@tanstack/react-query";
-import { Mail, MapPin, ArrowRight, Send, Loader2, AlertCircle } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  ArrowRight,
+  Send,
+  Loader2,
+  AlertCircle,
+  MessageCircle,
+} from "lucide-react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import WhatsAppButton from "../components/whatsapp-button";
@@ -16,6 +24,21 @@ export default function ContactPage() {
   const journeySummary = journey
     ? `${journey.subtitle} · ${journey.days} days · ${journey.priceRange}`
     : "";
+
+  // WhatsApp is the primary channel. Prefill the journey they came from so
+  // Hugo knows what they're after from the first message.
+  const whatsappMessage = journey
+    ? `Hi Hugo, I'm interested in the "${journey.title}" (${journey.subtitle}, ${journey.days} days) safari with Jungle Thrill Africa.`
+    : "Hi Hugo, I'm interested in planning a safari with Jungle Thrill Africa.";
+  const whatsappHref = `https://wa.me/255655260925?text=${encodeURIComponent(whatsappMessage)}`;
+
+  const trackWhatsAppClick = () => {
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "whatsapp_click", {
+      source: "contact_page",
+      journey: journey?.slug ?? "general",
+    });
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -110,31 +133,68 @@ export default function ContactPage() {
             <div className="lg:col-span-2 space-y-8">
               <div>
                 <h2 className="font-display text-2xl font-bold text-cream mb-2">
-                  Send Me an Enquiry
+                  Reach Me Directly
                 </h2>
                 <p className="text-cream/50 text-sm">
-                  Fill in the form and it lands straight in my inbox. You'll get
-                  a confirmation by email, and I'll reply personally.
+                  WhatsApp is the quickest way to reach me — I'm often out in the
+                  bush, and it's what I check first. Email or the form work just
+                  as well if you'd rather write.
                 </p>
               </div>
 
-              {/* Email Card */}
+              {/* WhatsApp Card — primary */}
               <a
-                href="mailto:enquiries@junglethrill.africa"
-                className="block p-6 bg-gold/5 border border-gold/20 hover:border-gold/40 transition-all duration-300 group"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={trackWhatsAppClick}
+                className="block p-6 bg-green-500/10 border-2 border-green-500/40 hover:border-green-500/70 hover:bg-green-500/15 transition-all duration-300 group"
               >
                 <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 rounded-full bg-gold flex items-center justify-center">
-                    <Mail size={20} className="text-dark" />
+                  <div className="w-14 h-14 rounded-full bg-green-500 flex items-center justify-center shrink-0 shadow-lg shadow-green-500/25">
+                    <MessageCircle size={26} className="text-white" fill="white" />
                   </div>
                   <div>
-                    <p className="text-cream font-semibold">Email Me Directly</p>
-                    <p className="text-gold text-sm">enquiries@junglethrill.africa</p>
+                    <p className="text-cream font-semibold text-lg">
+                      Chat with Me on WhatsApp
+                    </p>
+                    <p className="text-green-400 text-sm font-medium">
+                      Fastest reply — +255 655 260 925
+                    </p>
                   </div>
                 </div>
-                <p className="text-cream/50 text-xs">
-                  Prefer email? Reach me here anytime — I personally reply.
+                <p className="text-cream/60 text-xs leading-relaxed">
+                  Tap to start a conversation. I usually reply within a few
+                  hours, Tanzania time (GMT+3).
                 </p>
+                <div className="mt-4 flex items-center gap-2 text-green-400 text-xs font-medium">
+                  <span>Open WhatsApp</span>
+                  <ArrowRight
+                    size={14}
+                    className="group-hover:translate-x-1 transition-transform duration-300"
+                  />
+                </div>
+              </a>
+
+              {/* Email Card — secondary */}
+              <a
+                href="mailto:enquiries@junglethrill.africa"
+                aria-label="Email Hugo at enquiries@junglethrill.africa"
+                className="block p-5 bg-surface border border-white/10 hover:border-gold/30 transition-all duration-300"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center shrink-0">
+                    <Mail size={18} className="text-gold" />
+                  </div>
+                  <div>
+                    <p className="text-cream/80 text-sm font-medium">
+                      Prefer email?
+                    </p>
+                    <p className="text-gold/80 text-xs">
+                      enquiries@junglethrill.africa
+                    </p>
+                  </div>
+                </div>
               </a>
 
               {/* Other contacts */}

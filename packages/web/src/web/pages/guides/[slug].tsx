@@ -68,6 +68,19 @@ export default function GuideDetailPage() {
     ],
   };
 
+  const faqJsonLd =
+    guide.faqs && guide.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: guide.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : null;
+
   const relatedJourneys = guide.relatedJourneys
     .map((s) => getJourney(s))
     .filter(Boolean);
@@ -83,7 +96,11 @@ export default function GuideDetailPage() {
         path={`/guides/${guide.slug}`}
         image={guide.heroImage}
         type="article"
-        jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+        jsonLd={
+          faqJsonLd
+            ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd]
+            : [articleJsonLd, breadcrumbJsonLd]
+        }
       />
       <Navbar />
       <WhatsAppButton />
@@ -152,6 +169,30 @@ export default function GuideDetailPage() {
           ))}
         </div>
       </article>
+
+      {/* FAQS */}
+      {guide.faqs && guide.faqs.length > 0 && (
+        <section className="py-16 md:py-20 bg-surface/30 border-t border-white/5">
+          <div className="max-w-3xl mx-auto px-6 lg:px-8">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-cream mb-8">
+              Common Questions
+            </h2>
+            <div className="space-y-6">
+              {guide.faqs.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="p-6 bg-dark border border-white/5"
+                >
+                  <h3 className="text-cream font-semibold mb-3">{faq.q}</h3>
+                  <p className="text-cream/60 text-sm leading-relaxed">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* RELATED */}
       {(relatedJourneys.length > 0 || relatedDestinations.length > 0) && (
