@@ -25,6 +25,8 @@ export interface Guide {
   // Internal links shown at the foot of the article.
   relatedJourneys: string[]; // journey slugs
   relatedDestinations: string[]; // destination slugs
+  /** Other guides to link to — powers hub-and-spoke internal linking. */
+  relatedGuides?: string[]; // guide slugs
 }
 
 export const guides: Guide[] = [
@@ -464,6 +466,330 @@ export const guides: Guide[] = [
     ],
     relatedJourneys: ["your-first-time", "see-it-all", "the-whole-crew"],
     relatedDestinations: ["serengeti", "ngorongoro", "zanzibar"],
+    relatedGuides: ["northern-vs-southern-circuit-tanzania"],
+  },
+  {
+    slug: "northern-vs-southern-circuit-tanzania",
+    title: "Northern vs Southern Circuit Tanzania: How to Choose",
+    metaTitle: "Northern vs Southern Circuit Tanzania — How to Choose",
+    metaDescription:
+      "Northern or southern circuit for your Tanzania safari? An honest comparison of wildlife, crowds, cost, access and pace — from someone on the ground here.",
+    excerpt:
+      "Two completely different safaris in one country. Most people are only ever shown one of them — here's how to work out which is actually yours.",
+    heroImage: "/images/hero-sunset.webp",
+    readTime: "11 min read",
+    updated: "2026-08-23",
+    intro:
+      "Almost everyone who plans a Tanzania safari is shown the northern circuit and never told there is a choice to make. That is not a conspiracy — it is just how the industry works, and I'll explain why further down. But there are two great safari circuits in this country and they deliver genuinely different trips. One is iconic and accessible. The other is wild and quiet. Neither is better; they simply suit different travellers, and picking the wrong one is the most common expensive mistake I see. Here is how I help people decide.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Choose the northern circuit if this is your first safari, if the Great Migration or the Ngorongoro Crater is the reason you're coming, or if you want the simplest logistics and the widest choice of camps at every budget. It is famous for good reason and it delivers.",
+          "Choose the southern circuit if you have safaried before, if the thought of sharing a lion sighting with fifteen other vehicles ruins it for you, or if you want to get out of the vehicle — because down south you can explore by boat and on foot, not just by game drive.",
+          "And if you have two weeks and the appetite, do both. That combination is my favourite trip to plan and the one people talk about for years afterwards.",
+        ],
+      },
+      {
+        heading: "What each circuit actually is",
+        paragraphs: [
+          "The northern circuit is the cluster of parks reachable overland from the northern arrival hub: the Serengeti, the Ngorongoro Crater, Tarangire and Lake Manyara, usually finished with a flight to the coast. They sit close enough together to be strung into one road trip, which is exactly why the circuit exists in that shape.",
+          "The southern circuit is the other half of the country — principally Ruaha, Tanzania's largest national park, and Nyerere, the vast river park that was formerly the northern Selous. These are fly-in destinations, further apart and far less visited, reached from the coastal side rather than the northern highlands.",
+        ],
+        bullets: [
+          "North: Serengeti, Ngorongoro Crater, Tarangire, Lake Manyara — overland, iconic, well trodden",
+          "South: Ruaha and Nyerere — fly-in, enormous, uncrowded, more varied activities",
+          "Both pair naturally with Zanzibar for a beach finish",
+        ],
+      },
+      {
+        heading: "Wildlife: not better or worse, but different",
+        paragraphs: [
+          "Let me kill the myth that the south has less wildlife. It doesn't. Ruaha holds some of the largest lion prides on the continent and sits where eastern and southern African species overlap, so you see antelope species up there you simply won't find in the north. Nyerere carries huge populations of hippo, crocodile and elephant along its river system.",
+          "What the north has that the south does not is the Great Migration. If watching a million wildebeest move across open plains — or the river crossings — is your dream, that is a northern trip and no amount of southern solitude replaces it. The Ngorongoro Crater is likewise a one-off: a collapsed caldera holding extraordinary density of wildlife in a bowl you can see across in one glance.",
+          "What the south has that the north does not is space and variety of experience. The northern parks restrict what you can do inside them — you are largely in a vehicle, on a road. In the south, walking safaris with an armed professional guide and boat safaris on the water are a normal part of a stay. That changes the trip fundamentally. From a boat you meet hippo at eye level; on foot you read tracks instead of covering distance. Most people find it is the walking and the water they talk about afterwards, not the checklist of animals.",
+        ],
+      },
+      {
+        heading: "Crowds — the honest version",
+        paragraphs: [
+          "This is the difference that surprises people most, and I'd rather you hear it from me now than discover it in the field. The northern circuit in peak season is busy. A good sighting on a main route can gather a queue of vehicles. The parks are magnificent and enormous, and there are still quiet corners if you know where and when to go and you are willing to stay somewhere less obvious — but the honest picture is that the famous parks are popular.",
+          "The southern parks are, by comparison, empty. In Ruaha you can drive for hours and pass no one. When you find something, it is yours. That solitude is not a marketing line — it is a straightforward consequence of how few people fly down there.",
+          "If crowds genuinely do not bother you, this whole section is irrelevant and the north is an easy yes. If the imagined version of your safari has nobody else in it, you should know that only one of these circuits reliably delivers that.",
+        ],
+      },
+      {
+        heading: "Access, cost and time needed",
+        paragraphs: [
+          "The northern circuit is the more accessible and generally the more affordable of the two. Its parks are close enough to connect by road, there is a huge range of camps competing at every price point, and you can build a genuinely good northern safari in about a week.",
+          "The southern circuit relies on light-aircraft flights, and those flights are a real part of the budget. There are also fewer camps, which means less price competition. So per night, the south often costs more — not because it is more luxurious, but because remoteness has a price. That same remoteness is the thing you are buying.",
+          "On timing: a week works for the north. For the south I'd want at least a week too, but with fewer places and longer stays — three nights minimum in each park, because the whole point down there is to slow down. To combine both circuits properly, think two weeks, and longer if you're adding the coast. Whatever the shape, I quote in ranges rather than fixed packages and build every journey around the people travelling, so the real number depends on season, camps and pace.",
+        ],
+      },
+      {
+        heading: "Why your agent probably only mentioned the north",
+        paragraphs: [
+          "I want to be candid about this, because it is the reason so many travellers never hear about Ruaha or Nyerere at all. The northern circuit is easy to sell from an office on another continent. The route is standardised, the names sell themselves, and the supply of camps is deep. You can plan it competently without ever having stood in it.",
+          "The southern parks are harder. They need real ground knowledge — how the seasons actually behave, why water levels matter for boating, how to pace a stay when there is no road-trip route to fall back on. Without that knowledge, the safe recommendation is the one you know, so that is what gets recommended.",
+          "I work from inside Tanzania rather than from a desk overseas, which is the only reason I can talk about the south with any confidence. I am not going to pretend the north is overrated to sell you something quieter — it is spectacular and for many people it is the right answer. But you deserve to know the choice exists before you spend the money.",
+        ],
+      },
+      {
+        heading: "So which one is yours?",
+        paragraphs: [
+          "First safari, limited time, migration or Crater on the wish list, wide budget range needed: north. You will love it, and it is the right place to fall in love with this continent for the first time.",
+          "Second or third safari, allergic to crowds, want to walk and get on the water, prepared to fly and pay for remoteness: south. It will feel like the safari you thought you were booking the first time.",
+          "Two weeks and a once-in-a-lifetime budget: both. Start north for the icons while your eyes are fresh, then go south to slow down and be alone with it. That order matters, and it makes for a trip with a genuine arc rather than a list of parks.",
+          "If you're still torn, tell me your dates, roughly what you want to spend and what you most want to feel — not see, feel — and I'll tell you straight which circuit I'd put you on, even if it is the cheaper one.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Which is better, the northern or southern circuit of Tanzania?",
+        a: "Neither is objectively better — they suit different travellers. The northern circuit offers the Great Migration, the Ngorongoro Crater, easier access and more camps at more price points, making it the stronger first safari. The southern circuit offers far fewer people, plus boat and walking safaris that the northern parks largely don't permit, making it ideal for repeat safari travellers.",
+      },
+      {
+        q: "Is the southern circuit more expensive than the northern circuit?",
+        a: "Usually yes, per night. The southern parks depend on light-aircraft flights and have fewer camps competing on price, so remoteness carries a real cost. The northern parks connect by road and offer a much wider range of budgets.",
+      },
+      {
+        q: "Can you see the Great Migration on the southern circuit?",
+        a: "No. The Great Migration moves through the northern Serengeti ecosystem. If the migration or its river crossings are the reason you're travelling, you need a northern-circuit trip.",
+      },
+      {
+        q: "Which circuit has fewer crowds?",
+        a: "The southern circuit, by a wide margin. In Ruaha you can drive for hours without passing another vehicle. The northern parks are magnificent but genuinely busy in peak season, especially around well-known sightings on main routes.",
+      },
+      {
+        q: "Can I combine the northern and southern circuits in one trip?",
+        a: "Yes, and it makes an outstanding itinerary. Plan for around two weeks, and longer if you're finishing on Zanzibar. I'd suggest the north first for the iconic scenes, then the south to slow down and enjoy the solitude.",
+      },
+      {
+        q: "How many days do I need for each circuit?",
+        a: "Roughly a week gives you a good northern circuit. The south also wants about a week, but structured as longer stays — three nights minimum per park — since the point of the southern parks is an unhurried pace rather than covering ground.",
+      },
+    ],
+    relatedJourneys: ["your-first-time", "see-it-all", "for-the-seasoned"],
+    relatedDestinations: ["serengeti", "ruaha", "nyerere"],
+    relatedGuides: [
+      "southern-circuit-safari-experience",
+      "northern-circuit-safari-experience",
+    ],
+  },
+  {
+    slug: "southern-circuit-safari-experience",
+    title: "The Southern Circuit Safari: What Ruaha & Nyerere Are Really Like",
+    metaTitle: "Southern Circuit Safari Tanzania — What to Expect",
+    metaDescription:
+      "What a southern circuit safari in Tanzania is actually like — Ruaha and Nyerere, boat and walking safaris, real solitude. Written from the ground, not a brochure.",
+    excerpt:
+      "Ruaha and Nyerere are the parks most travel agents skip, because most have never been. Here's what a safari down here actually feels like.",
+    heroImage: "/images/ruaha.webp",
+    readTime: "11 min read",
+    updated: "2026-08-23",
+    intro:
+      "If you have done a safari before and came away feeling like you'd queued for it, this is the article for you. The southern circuit is the half of Tanzania that rarely makes the brochures — two enormous, thinly visited parks where you can get out of the vehicle, onto the water, and genuinely be alone with the wild. I'm not going to tell you it is better than the Serengeti. I am going to tell you what it is actually like, because almost nobody selling safaris abroad can.",
+    sections: [
+      {
+        heading: "What the southern circuit is",
+        paragraphs: [
+          "The southern circuit means, principally, two parks. Ruaha is Tanzania's largest national park — rugged, baobab-studded hill country cut through by a great river, with lion prides among the biggest anywhere on the continent. Nyerere, formerly the northern portion of the Selous, is a vast river-and-lake system where safari happens as much on water as on land.",
+          "They are fly-in destinations, reached by short light-aircraft flights rather than road trips. That single fact explains almost everything about them. The extra step of a flight filters out day-trippers and casual traffic, which is why these parks stay as empty as they do while the famous ones fill up.",
+        ],
+      },
+      {
+        heading: "The solitude is the product",
+        paragraphs: [
+          "I want to be precise about this, because 'uncrowded' is the most abused word in safari marketing. In Ruaha, on an ordinary day in the dry season, you can drive for hours and not pass another vehicle. Not a quieter road — no vehicles. When you come across a pride on a kill, there is no queue, no jostling for the photograph, no radio chatter drawing a crowd. You sit with it for as long as you like, and then you leave it exactly as you found it.",
+          "That does something to the experience that is hard to convey until you've had it. A sighting shared with fifteen vehicles becomes a spectacle you are watching. A sighting you are alone with becomes something you are inside. Same lion, entirely different memory.",
+          "This is also, honestly, a fragile privilege. It exists because few people come. I am aware of the irony of writing about it. But the parks are so vast that the arithmetic still works, and the travellers who make the effort to get here tend to be exactly the kind who treat it well.",
+        ],
+      },
+      {
+        heading: "You get out of the vehicle — and that changes everything",
+        paragraphs: [
+          "Here is the difference that repeat safari travellers care about most. In the northern parks you are, with few exceptions, in a vehicle on a road. Down south, that is only one of three ways to experience the place.",
+          "Walking safaris, with an armed professional guide, are a normal part of a stay here. And walking is not a lesser version of a game drive — it is a different sense entirely. You stop covering ground and start reading it: tracks in the sand and what they say about the last few hours, a broken branch, the direction of the alarm calls. Your hearing sharpens. You notice the small things a vehicle drives past. And standing in the open on the same ground as everything else, on its terms rather than yours, produces a feeling nobody forgets.",
+          "Then there is the water, which is Nyerere's signature. You explore the river and its lakes by boat, low and quiet, engine cut. You drift level with hippo, level with the crocodiles on the sandbanks, level with the fish eagles and the extraordinary birdlife working the shallows, while elephants come down the bank to drink. The perspective inverts — from a vehicle you look down at animals; from a boat you meet them. Guests go silent out there in a way they never quite do on a drive.",
+          "Add classic game drives through country that looks nothing like the northern plains — palms, sand rivers, baobab, open woodland — and you have three registers of the same landscape inside one trip. That variety, more than any species list, is what the south is genuinely selling.",
+        ],
+      },
+      {
+        heading: "The wildlife, without the myths",
+        paragraphs: [
+          "The common assumption is that quieter means emptier. It isn't so. Ruaha's predator viewing is exceptional, and because it sits on the overlap between eastern and southern African species, you see animals here you will not find up north — greater and lesser kudu, sable and roan among them — sometimes in a single morning. Buffalo herds run to serious numbers. Wild dog turn up for the lucky.",
+          "Nyerere's river system supports big populations of hippo, crocodile and elephant, and the birding along the water is superb almost year round.",
+          "What you will not see down south is the Great Migration. That is a northern phenomenon, and no amount of solitude substitutes for it. If a million wildebeest on the move is the image in your head, book the north — I will tell you so plainly rather than sell you the wrong trip.",
+        ],
+      },
+      {
+        heading: "Why hardly anyone recommends it to you",
+        paragraphs: [
+          "You may have asked an agent about Ruaha or Nyerere and been quietly steered back north. That is worth understanding, because it is not usually about quality.",
+          "The northern circuit can be planned competently from an office on another continent. The route is standard, the camps are numerous, the names do the marketing. The southern parks need ground knowledge — how the seasons actually run here, how water levels shape the boating, how to structure a stay where there is no road-trip route to lean on, which times of year reward the effort and which don't. Without that, recommending what you know is the safe and rational choice.",
+          "So the parks stay quiet for a reason that has nothing to do with how good they are, and everything to do with who has actually been. I work from inside Tanzania rather than from a desk abroad, which is the only reason I can write this page at all.",
+        ],
+      },
+      {
+        heading: "When to come, and how long to stay",
+        paragraphs: [
+          "The dry season is the classic window for both parks, when the land dries out and wildlife concentrates along the water. The deeper into the dry season you go, the more dramatic that concentration becomes. The green season earlier in the year is beautiful, dramatic and outstanding for birds, but it is also when some camps close and access becomes less certain — so it is a season to plan into deliberately, not to stumble into.",
+          "My firm advice is to stay put. Three nights minimum in one place, in each park. The south punishes camp-hopping and rewards patience: the same stretch of river at dawn and at dusk, the pride you watched yesterday turning up on a kill today. That rhythm is the entire point. A trip that touches four places in six nights will cost you more and give you less.",
+          "A comfortable shape is a week or so across both parks, or you can build the south into a longer trip with the north or a few slow days on the coast at the end. On cost, the flights and the smaller number of camps mean the south usually runs higher per night than the equivalent north — I quote everything as a range and build each journey around the people travelling, so tell me what you want and I'll be straight about what it takes.",
+        ],
+      },
+      {
+        heading: "Who I'd send here",
+        paragraphs: [
+          "You've safaried before and want the version with nobody else in it. You'd rather have four unhurried days in one wild place than nine parks in twelve nights. You want to walk. You like the idea of a boat at eye level with a hippo. You're a photographer who is tired of composing around other vehicles.",
+          "And who I would not send here, at least not first: a traveller on a tight budget, on a tight schedule, whose heart is set on the migration. That is a northern trip and I'd say so.",
+          "If the first description sounds like you, send me your dates and rough budget. This is the trip I most enjoy planning, and the one guests come back to talk about.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the southern circuit in Tanzania?",
+        a: "It refers principally to Ruaha and Nyerere national parks in the southern half of the country. Both are reached by short light-aircraft flights rather than by road, and both are far less visited than the northern parks. Nyerere was formerly the northern part of the Selous Game Reserve.",
+      },
+      {
+        q: "Is the southern circuit worth it compared to the Serengeti?",
+        a: "For a second or third safari, very much so. You trade the Great Migration for genuine solitude and a wider range of activities — walking safaris and boat safaris alongside game drives. For a first safari with the migration on the wish list, the northern circuit is the easier recommendation.",
+      },
+      {
+        q: "Can you do walking and boat safaris on the southern circuit?",
+        a: "Yes, and it is the main reason to go. Walking with an armed professional guide is a normal part of a stay, and boat safaris on the river system are Nyerere's signature experience. The northern parks largely restrict both.",
+      },
+      {
+        q: "When is the best time for a southern circuit safari?",
+        a: "The dry season is the classic window, when wildlife concentrates along the water and viewing becomes dramatic — the later in the dry season, the better. The green season is beautiful and excellent for birds, but some camps close, so those dates need planning rather than guesswork.",
+      },
+      {
+        q: "How many days do you need for the southern circuit?",
+        a: "Around a week for both parks, structured as three nights minimum in each. These parks reward staying put rather than moving; camp-hopping costs more and delivers less here.",
+      },
+      {
+        q: "Is the southern circuit good for a first safari?",
+        a: "It can be, if you care more about solitude and variety than about ticking off the migration, and you're comfortable with fly-in logistics and a higher per-night cost. Most first-timers are better served by the northern circuit, and I'd tell you honestly which I think fits you.",
+      },
+    ],
+    relatedJourneys: ["for-the-seasoned", "find-your-quiet", "just-me-and-the-horizon"],
+    relatedDestinations: ["ruaha", "nyerere"],
+    relatedGuides: [
+      "northern-vs-southern-circuit-tanzania",
+      "northern-circuit-safari-experience",
+    ],
+  },
+  {
+    slug: "northern-circuit-safari-experience",
+    title: "The Northern Circuit Safari: What to Expect on Your First Trip",
+    metaTitle: "Northern Circuit Safari Tanzania — What to Expect",
+    metaDescription:
+      "What to expect on a northern circuit safari in Tanzania — the Serengeti, Ngorongoro Crater and Tarangire, the daily rhythm, the crowds, and how to plan it well.",
+    excerpt:
+      "The Serengeti, the Crater and Tarangire — the most famous safari route in Africa. Here's what the days actually look like, and how to do it properly.",
+    heroImage: "/images/ngorongoro.webp",
+    readTime: "10 min read",
+    updated: "2026-08-23",
+    intro:
+      "The northern circuit is the most famous safari route in Africa, and if this is your first trip it is almost certainly the right one. But 'famous' means you have probably read a hundred itineraries and still don't know what the days will actually feel like. So let me describe it the way I would to a friend arriving next month — the rhythm, the highs, the bits nobody mentions, and how to avoid the mistake almost every first-timer makes.",
+    sections: [
+      {
+        heading: "What the northern circuit is",
+        paragraphs: [
+          "It is a cluster of parks close enough together to link into one journey from the northern arrival hub. The Serengeti, with its endless plains and the Great Migration. The Ngorongoro Crater, a collapsed caldera holding an astonishing density of wildlife inside its walls. Tarangire, famous for elephants and enormous baobabs. Lake Manyara, often used as a gentle opener. Most people finish with a short flight to Zanzibar for a few slow days by the sea.",
+          "Because these parks connect, the circuit can be travelled largely overland, which keeps it more affordable and simpler to arrange than the fly-in parks of the south. It is also why the choice of camps is so deep here — you can build a northern safari at almost any budget, which is a genuine advantage.",
+        ],
+        bullets: [
+          "Serengeti — open plains, big cats, the Great Migration",
+          "Ngorongoro Crater — extraordinary density in a contained caldera",
+          "Tarangire — elephant herds and ancient baobabs, usually quieter",
+          "Lake Manyara — a soft, birdy opening to the route",
+          "Zanzibar — the beach finish, a short flight away",
+        ],
+      },
+      {
+        heading: "What a day actually feels like",
+        paragraphs: [
+          "You wake before light. Someone brings coffee to your tent in the dark and you hear the bush waking up around you — that first morning is the moment most people realise they are actually here. You are in the vehicle by first light, because the cool hours are when the animals move and the cats are still working.",
+          "The morning is long and unhurried. You stop for whatever the day offers, which is the part no itinerary can promise. Some mornings are a slow build of impala and giraffe and birds and then nothing much. Some mornings you come around a bend into something you will describe for the rest of your life. Both are safari, and the second one only happens because you were patient through the first.",
+          "You come back to camp through the heat of the middle of the day — lunch, a shower, a sleep, or a chair in the shade with a book while the bush goes quiet. Then out again in the late afternoon as the light turns gold and everything begins moving. Sundowner drinks somewhere with a view. Back in the dark to dinner, and to the sounds outside the tent that make the first night hard to sleep through and every night after that impossible to leave behind.",
+          "That rhythm — early, slow, out again, early night — is the shape of every day, and adapting to it is most of the pleasure.",
+        ],
+      },
+      {
+        heading: "The Crater and the migration: the two big ones",
+        paragraphs: [
+          "The Ngorongoro Crater does not really compare to anywhere else. You descend the wall in the early morning, often through cloud, and arrive on a floor where the wildlife is contained and visible in a way that feels almost impossible. It is one of very few places where you may see the full cast in a single day. It is also popular, and its floor is finite — go early, and treat it as one extraordinary day rather than a place to linger.",
+          "The Great Migration is not an event you book so much as a location you track. The herds move through the ecosystem all year, so the honest question is never whether you'll see them but where they'll be on your dates. Late June to October is the classic window for the dry-season viewing and the river crossings in the north. Late January to March puts you on the southern plains for the calving, with intense predator action and far fewer vehicles. Both are superb; they are different trips.",
+        ],
+      },
+      {
+        heading: "The crowds — what's true and what's exaggerated",
+        paragraphs: [
+          "I'd rather you hear this from me than discover it in the field. In peak season the northern circuit is busy, and a well-known sighting on a main route can draw a queue of vehicles. That is real and no amount of clever planning eliminates it entirely.",
+          "But the exaggerated version — that the north is one long traffic jam — is not true either. These parks are enormous. The crowding concentrates on the main routes at the popular times, and a great deal can be done about it: staying in less obvious areas rather than the most convenient ones, being out at first light when most vehicles are still at breakfast, timing your Crater day properly, and travelling in the shoulder seasons where your dates allow.",
+          "That is largely what planning with someone on the ground buys you here. The parks are the same for everyone; where you sleep and when you move are not.",
+        ],
+      },
+      {
+        heading: "The mistake almost every first-timer makes",
+        paragraphs: [
+          "Trying to see everything. I understand the impulse completely — it is a long way to come and the list of famous names is short enough to feel achievable. But a trip that hops camps every night means your mornings are spent packing and your best hours are spent in transit between parks rather than inside them.",
+          "My rule is three nights minimum in a place. It sounds like an indulgence and it is the opposite: it is how you end up seeing more. You learn a piece of country, you return to the same waterhole at a different hour, you find the pride again and watch what they do next. Depth beats coverage every time, and the safaris people describe most vividly years later are always the slow ones.",
+          "So if a proposed itinerary shows you five parks in eight nights, push back on it. Ten days or more lets the northern circuit breathe properly; a week is workable if you keep it to two or three places.",
+        ],
+      },
+      {
+        heading: "Practical things worth knowing",
+        paragraphs: [
+          "It is colder than people expect at dawn in an open vehicle, especially at altitude around the Crater rim — bring layers you can peel off by mid-morning. Dust is constant in the dry season, so protect cameras and choose muted, neutral colours you don't mind ruining. Bring binoculars; almost everyone underestimates how much of safari is looking at things far away.",
+          "Inside the national parks, activities are largely restricted to game drives on roads — off-road driving, night drives and walking are generally not permitted. That is worth knowing in advance so you're not expecting something the rules don't allow. If getting out of the vehicle matters a lot to you, that is a genuine argument for adding the southern parks, where walking and boat safaris are normal.",
+          "On budget: the north's depth of camps means a wide range of prices, and the difference between the lower and upper end is mostly location, space and pace rather than the wildlife itself. Cheap safaris usually mean bigger groups, longer drives and lodges positioned far from the good game. I quote in ranges and shape each journey around the people travelling, so I'd rather talk honestly about what a given budget genuinely delivers than sell a fixed package.",
+        ],
+      },
+      {
+        heading: "How I'd plan it for you",
+        paragraphs: [
+          "Start with what you most want to see rather than a list of parks, because that determines your dates and your regions. Crossings and calving are in different places at different times of year, and getting that wrong is the one thing money cannot fix afterwards.",
+          "Then build fewer, longer stays around it. Finish on the coast if you possibly can — flying home straight from the bush after a run of early mornings and big emotions is a waste of a good trip. A few slow days by the sea is where everything you've seen settles into place.",
+          "Tell me your dates, your rough budget and what you want the trip to feel like, and I'll shape it from here — and if what you're describing sounds more like the southern parks, I'll tell you that instead.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the northern circuit in Tanzania?",
+        a: "It's the cluster of parks linked overland from the northern arrival hub — the Serengeti, the Ngorongoro Crater, Tarangire and Lake Manyara — usually finished with a short flight to Zanzibar. It's the most popular safari route in Tanzania and the easiest to travel by road.",
+      },
+      {
+        q: "How many days do you need for the northern circuit?",
+        a: "Ten days or more lets it breathe properly. A week works if you limit yourself to two or three places. Avoid itineraries that pack five parks into eight nights — you'll spend your best hours in transit rather than watching wildlife.",
+      },
+      {
+        q: "What does a typical safari day look like?",
+        a: "An early start before first light with coffee at your tent, a long unhurried morning game drive, back to camp through the midday heat for lunch and a rest, then out again in the golden late afternoon with sundowners, returning after dark for dinner. Early nights are the norm.",
+      },
+      {
+        q: "Is the northern circuit too crowded?",
+        a: "It's genuinely busy in peak season on the main routes, and popular sightings do draw vehicles. But the parks are vast, and staying in less obvious areas, being out at first light and timing your Crater day well makes a substantial difference. If solitude is your priority, the southern parks deliver it far more reliably.",
+      },
+      {
+        q: "Can you do walking safaris on the northern circuit?",
+        a: "Generally not inside the national parks, where activities are largely restricted to game drives on roads and night drives and off-road driving aren't permitted. If walking or boat safaris matter to you, that's a strong argument for adding Ruaha or Nyerere in the south.",
+      },
+      {
+        q: "Is the northern circuit good for a first safari?",
+        a: "Yes — it's the easiest recommendation for a first trip. It has the Great Migration and the Ngorongoro Crater, the simplest logistics, and the widest choice of camps across budgets, so it's the most forgiving introduction to safari.",
+      },
+    ],
+    relatedJourneys: ["your-first-time", "see-it-all", "the-whole-crew"],
+    relatedDestinations: ["serengeti", "ngorongoro", "tarangire"],
+    relatedGuides: [
+      "northern-vs-southern-circuit-tanzania",
+      "southern-circuit-safari-experience",
+    ],
   },
 ];
 

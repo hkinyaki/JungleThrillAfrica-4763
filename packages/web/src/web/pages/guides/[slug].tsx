@@ -5,7 +5,7 @@ import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/whatsapp-button";
 import Seo from "../../components/seo";
 import { canonicalFor, SITE_NAME, absoluteUrl } from "../../lib/seo-config";
-import { getGuide } from "../../data/guides";
+import { getGuide, guides } from "../../data/guides";
 import { getJourney } from "../../data/journeys";
 import { getDestination } from "../../data/destinations";
 
@@ -86,6 +86,9 @@ export default function GuideDetailPage() {
     .filter(Boolean);
   const relatedDestinations = guide.relatedDestinations
     .map((s) => getDestination(s))
+    .filter(Boolean);
+  const relatedGuides = (guide.relatedGuides ?? [])
+    .map((s) => guides.find((g) => g.slug === s))
     .filter(Boolean);
 
   return (
@@ -255,6 +258,39 @@ export default function GuideDetailPage() {
                 </div>
               </div>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* RELATED GUIDES */}
+      {relatedGuides.length > 0 && (
+        <section className="py-16 md:py-20 bg-dark border-t border-white/5">
+          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+            <p className="text-gold text-xs tracking-[0.2em] uppercase mb-6">
+              Keep Reading
+            </p>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {relatedGuides.map(
+                (g) =>
+                  g && (
+                    <Link
+                      key={g.slug}
+                      to={`/guides/${g.slug}`}
+                      className="group p-6 border border-white/10 hover:border-gold/50 transition-colors"
+                    >
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-cream leading-tight mb-3 group-hover:text-gold transition-colors">
+                        {g.title}
+                      </h3>
+                      <p className="text-cream/60 text-sm leading-relaxed mb-4">
+                        {g.excerpt}
+                      </p>
+                      <span className="inline-flex items-center gap-2 text-gold/80 text-xs tracking-[0.15em] uppercase">
+                        Read guide <ArrowRight size={13} />
+                      </span>
+                    </Link>
+                  )
+              )}
+            </div>
           </div>
         </section>
       )}

@@ -301,7 +301,7 @@ export const destinations: Destination[] = [
     shortName: "Nyerere",
     tagline: "Rivers, boats, and a different kind of wild",
     metaDescription:
-      "Nyerere National Park offers boat and walking safaris along the Rufiji River, far off the beaten path. Let me plan your tailor-made Tanzania safari here.",
+      "Nyerere National Park — formerly the Selous — offers boat and walking safaris on the Rufiji River, far off the beaten path. Tailor-made safaris planned by me.",
     intro:
       "Formerly part of the Selous, Nyerere is enormous, watery, and wonderfully different. Here safari isn't only about the game drive — you explore by boat along the Rufiji River, and on foot with an armed guide. Hippos, crocs, fish eagles, and elephants on the banks. It's off the beaten path and all the better for it.",
     highlights: [
@@ -321,6 +321,67 @@ export const destinations: Destination[] = [
       "for-the-seasoned",
     ],
     heroImage: "/images/nyerere.jpg",
+    deepDive: [
+      {
+        heading: "Nyerere or Selous? Why you'll see both names",
+        body: [
+          "Let me clear this up first, because it confuses almost everyone who starts researching a safari here. If you have read about the Selous Game Reserve, you have read about this place. In 2019 the northern section of the old Selous — the part where photographic safaris actually happen — was upgraded to full national park status and renamed Nyerere National Park, after Tanzania's first president. The southern remainder kept the Selous name as a game reserve.",
+          "So the two names are not two destinations. Older guidebooks, blogs and even some operators still say Selous, while park permits, maps and flight schedules now say Nyerere. Same rivers, same wildlife, same feeling of being gloriously far from anywhere.",
+          "The practical thing to know is that the change was more than cosmetic. National park status brought tighter protection and clearer rules for what happens inside the boundary, which is good news for a landscape this important. If you have old notes about the Selous, they still broadly apply — just expect the newer name on your paperwork.",
+        ],
+      },
+      {
+        heading: "What a safari here actually feels like",
+        body: [
+          "Most safaris are a variation on one activity: you sit in a vehicle and you look. That is a wonderful thing to do, and the northern parks do it better than almost anywhere on earth. But Nyerere is the park where safari stops being a single activity and becomes three, and that is the whole reason I send people here.",
+          "The water changes everything. The Rufiji River and the lakes it feeds run right through the park, so you can explore from a boat — low on the water, engine cut, drifting. It rearranges your sense of scale. From a vehicle you look down at animals. From a boat you are at eye level with hippo, level with crocodiles on the sandbanks, level with the birds working the shallows. Elephants come down to drink on the bank beside you. People go quiet on those boats in a way they never quite do in a vehicle.",
+          "Then there is walking. Because of how this park is managed, going out on foot with an armed professional guide is a normal part of a stay here rather than a rare exception. Walking is a completely different register of experience. You stop covering ground and start reading it — tracks in the sand, a broken branch, what the alarm calls are telling you. Your senses come up. The bush stops being scenery you drive through and becomes something you are standing inside, on its terms, and you feel that in your chest.",
+          "And of course you still do classic game drives, through a landscape of borassus palms, sand rivers and open woodland that looks nothing like the short-grass plains up north. Three ways of seeing one place, in one stay.",
+        ],
+      },
+      {
+        heading: "Why so few travel agents talk about it",
+        body: [
+          "I want to be straight with you about something, because it explains a lot about the research you have probably been doing. If you have spoken to agents abroad and they steered you north without ever really mentioning this park, it usually is not because it is a lesser destination. It is because they have not been here.",
+          "The northern circuit is easy to sell from a desk on another continent. It is well documented, the route is standardised, and the names sell themselves. The southern parks take actual ground knowledge — how the seasons behave here, why water levels matter, when the boating is at its best, how the pace of a stay should be built. Without that, the honest move is to recommend what you know, so that is what happens.",
+          "I work in this industry from inside Tanzania rather than from a desk overseas, and this is the park I find myself talking about most and selling least, because so few people arrive already asking for it. That gap is exactly why it stays quiet — and quiet, in safari terms, is a luxury that keeps getting more expensive everywhere else.",
+        ],
+      },
+      {
+        heading: "Getting there, and how long to stay",
+        body: [
+          "Nyerere is reached most easily by a short light-aircraft flight, which is part of why it stays as empty as it does — it takes a little intention to get here, and that filters out the day-trip traffic. It also pairs naturally with the coast, since you are already in the southern half of the country rather than up on the northern plateau.",
+          "As with everywhere I plan, my advice is to stay put rather than hop. Three nights is my minimum here, and I would argue this park needs it more than most, because you want a full day for water, a morning on foot, and drives around them without any of it feeling rushed. Two nights and you will spend one of them wishing you had a third.",
+          "It also combines beautifully with Ruaha, the other great southern park, for travellers who want a full southern-circuit trip. And on cost, as always, I quote in ranges rather than fixed packages, because season, camps and length change the number completely — every journey I plan is custom to the people travelling.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Nyerere National Park the same as the Selous?",
+        a: "Effectively yes. In 2019 the northern part of the Selous Game Reserve — where photographic safaris take place — became Nyerere National Park. The southern remainder kept the Selous name as a game reserve. Older articles say Selous, current permits and maps say Nyerere, but they describe the same rivers and wildlife.",
+      },
+      {
+        q: "What is a boat safari in Nyerere like?",
+        a: "It is the highlight for most people who come. You explore the Rufiji River and its lakes low on the water, at eye level with hippo, crocodiles and extraordinary birdlife, often with elephants drinking on the bank. It is a completely different perspective from a game drive, and much quieter — most guests fall silent out there.",
+      },
+      {
+        q: "Can you do walking safaris in Nyerere?",
+        a: "Yes, and it is one of the main reasons to choose this park. Walking with an armed professional guide is a normal part of a stay here rather than a rare exception. On foot you read tracks and signs rather than covering distance, and the bush feels entirely different when you are standing in it.",
+      },
+      {
+        q: "When is the best time to visit Nyerere National Park?",
+        a: "June to October is the classic dry-season window, with strong wildlife viewing on both land and water. The green season earlier in the year is beautiful and exceptional for birds, though some camps close during the wettest stretch — so dates are worth planning around rather than guessing at.",
+      },
+      {
+        q: "How many nights should I spend in Nyerere?",
+        a: "Three nights minimum. You want a day built around the water, a morning on foot, and game drives around them without rushing. With only two nights, one activity always gets squeezed out.",
+      },
+      {
+        q: "Is Nyerere better than the Serengeti?",
+        a: "They are different trips rather than better and worse. The Serengeti gives you the migration and the iconic open plains and is the easier first safari. Nyerere gives you solitude and variety — boat and walking safaris alongside drives. Many travellers I plan for do the north first, then come south for something wilder.",
+      },
+    ],
   },
   {
     slug: "zanzibar",
