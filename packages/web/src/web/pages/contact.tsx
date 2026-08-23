@@ -63,7 +63,12 @@ export default function ContactPage() {
           journeySummary,
         },
       });
-      const data = (await res.json()) as { ok: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok: boolean;
+        error?: string;
+        id?: string;
+        whatsappUrl?: string;
+      };
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
@@ -84,6 +89,22 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     mutation.mutate();
+  };
+
+  // Visitor tapped through to WhatsApp from the success screen. Track it and
+  // flag the row, but never block the navigation on either call.
+  const handleWhatsAppHandoff = () => {
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "whatsapp_click", {
+      source: "contact_success",
+      journey: journey?.slug ?? "general",
+    });
+
+    const id = mutation.data?.id;
+    if (!id) return;
+    void api.enquiry[":id"]["whatsapp-opened"]
+      .$post({ param: { id } })
+      .catch(() => {});
   };
 
   return (
@@ -224,18 +245,39 @@ export default function ContactPage() {
             {/* Right — Form */}
             <div className="lg:col-span-3">
               {mutation.isSuccess ? (
-                <div className="h-full flex items-center justify-center p-12 bg-surface border border-white/5">
-                  <div className="text-center">
+                <div className="h-full flex items-center justify-center p-8 sm:p-12 bg-surface border border-white/5">
+                  <div className="text-center max-w-sm">
                     <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
                       <Send size={24} className="text-gold" />
                     </div>
                     <h3 className="font-display text-2xl font-bold text-cream mb-3">
                       Enquiry Sent!
                     </h3>
-                    <p className="text-cream/60 mb-6">
-                      Check your inbox for a confirmation. I'll read through your
-                      details and reply personally — usually within a few hours.
+                    <p className="text-cream/60 mb-8">
+                      Want a faster reply? Send it straight to my WhatsApp — your
+                      details are already filled in, just hit send.
                     </p>
+
+                    {mutation.data?.whatsappUrl && (
+                      <a
+                        href={mutation.data.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={handleWhatsAppHandoff}
+                        className="flex items-center justify-center gap-3 w-full px-6 py-4 mb-6 bg-green-500 hover:bg-green-400 text-white font-semibold transition-colors duration-300 shadow-lg shadow-green-500/25"
+                      >
+                        <MessageCircle size={20} fill="white" />
+                        <span>Continue on WhatsApp</span>
+                        <ArrowRight size={16} />
+                      </a>
+                    )}
+
+                    <p className="text-cream/40 text-xs leading-relaxed mb-6">
+                      No rush either way — check your inbox for a confirmation.
+                      I'll read through your details and reply personally,
+                      usually within a few hours.
+                    </p>
+
                     <button
                       onClick={() => mutation.reset()}
                       className="text-gold text-sm underline"

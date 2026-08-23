@@ -1,21 +1,37 @@
-# Track 2 SEO code edits — progress
+# JTA — enquiry pipeline (save-first + WhatsApp handoff + Telegram ping)
 
-## Done
-- [x] Journey `seoTitle` field added to interface + all 12 populated
-- [x] journeys/[slug].tsx: keyword-led doc title + H1, emotional name→eyebrow, BreadcrumbList JSON-LD
-- [x] destinations.ts: added metaDescription field to interface
+Executing approved plan at /home/user/plan.md.
+
+## Done (verified this session)
+- [x] `bunx tsc --noEmit` → exit 0
+- [x] `bunx oxlint src/web --deny-warnings` → 0 warnings, 0 errors
+- [x] `bun run db:push` → applied; `enquiries` table confirmed via PRAGMA (17 cols)
+- [x] Dev server on :4200 (tmux session `jta`)
+- [x] 3-form submit test — safari / overland-waitlist / partner:
+      all 200, row stored, `email_sent=1`, correct source, correct prefilled wa.me text
+- [x] Failure test (broken RESEND_API_KEY): 200 + ok:true + whatsappUrl,
+      row saved with `email_sent=0`; log shows Resend 401 caught, not thrown
+- [x] Admin API gate: no key → 401, wrong key → 401, right key → 200 + rows
+- [x] /studio/enquiries passphrase gate renders
 
 ## In progress
-- [ ] destinations.ts: write 6 metaDescription values (150–160 chars, complete thought)
-- [ ] destinations/[slug].tsx: use metaDescription instead of intro.slice(0,155); add BreadcrumbList
-- [ ] guides/[slug].tsx: add BreadcrumbList
+- [ ] Unlock /studio/enquiries in browser, verify list + badges render
+- [ ] Restore RESEND_API_KEY from .env.bak, restart dev, clean retest
+- [ ] Delete the 4 TEST rows from the DB
+- [ ] `rm -rf dist && bunx vite build` → expect "Prerendered 31 routes";
+      grep dist/sitemap.xml to confirm no /studio
+- [ ] Re-run tsc + oxlint after any fix
+- [ ] Commit + push to git@github.com:hkinyaki/JungleThrillAfrica-4763.git main
+- [ ] Deliver preview
 
-## Then
-- [ ] tsc --noEmit = 0
-- [ ] oxlint src/web --deny-warnings clean
-- [ ] rm -rf dist && vite build prerenders all routes
-- [ ] verify breadcrumb/metas in dist HTML
-- [ ] commit + push, tell Hugo to republish
+## Blocked on Hugo (ask_secrets at the end)
+- TELEGRAM_BOT_TOKEN — create bot with @BotFather
+- TELEGRAM_CHAT_ID — message the bot, then read chat id
+- ENQUIRIES_ACCESS_KEY — real passphrase (currently a throwaway test value in .env)
 
-## Deferred (need Hugo input)
-- sameAs on Person (IG/FB handles), GA4 tag (G-XXXX), content cluster guides
+## Notes / decisions
+- NO WhatsApp Cloud API. Registering +255655260925 there removes it from the
+  WhatsApp app on Hugo's phone. Telegram carries the instant ping instead.
+- `pingPhone` no-ops returning false when Telegram vars are unset, so
+  `ping_sent=0` on all tests so far is expected, not a defect.
+- .env.bak holds the real RESEND_API_KEY during the failure test — MUST restore.

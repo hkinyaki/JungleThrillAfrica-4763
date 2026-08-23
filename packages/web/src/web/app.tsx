@@ -10,6 +10,7 @@ import GuidesPage from "./pages/guides/index";
 import GuideDetailPage from "./pages/guides/[slug]";
 import ExpeditionsPage from "./pages/expeditions/index";
 import PartnersPage from "./pages/partners";
+import StudioEnquiriesPage from "./pages/studio/enquiries";
 import { Provider } from "./components/provider";
 import ScrollToTop from "./components/scroll-to-top";
 import { AgentFeedback } from "@runablehq/website-runtime";
@@ -30,6 +31,7 @@ function App() {
         <Route path="/destinations/:slug" component={DestinationDetailPage} />
         <Route path="/guides" component={GuidesPage} />
         <Route path="/guides/:slug" component={GuideDetailPage} />
+        <Route path="/studio/enquiries" component={StudioEnquiriesPage} />
       </Switch>
       {import.meta.env.DEV && <AgentFeedback />}
     </Provider>

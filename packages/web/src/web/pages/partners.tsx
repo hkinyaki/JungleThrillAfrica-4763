@@ -78,7 +78,12 @@ export default function PartnersPage() {
           source: "partner-enquiry",
         },
       });
-      const data = (await res.json()) as { ok: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok: boolean;
+        error?: string;
+        id?: string;
+        whatsappUrl?: string;
+      };
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
@@ -89,6 +94,18 @@ export default function PartnersPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     mutation.mutate();
+  };
+
+  // Agent tapped through to WhatsApp from the success screen.
+  const handleWhatsAppHandoff = () => {
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "whatsapp_click", { source: "partners_success" });
+
+    const id = mutation.data?.id;
+    if (!id) return;
+    void api.enquiry[":id"]["whatsapp-opened"]
+      .$post({ param: { id } })
+      .catch(() => {});
   };
 
   return (
@@ -314,9 +331,28 @@ export default function PartnersPage() {
               <h3 className="font-display text-2xl font-bold text-cream mb-2">
                 Thank you — I&rsquo;ll be in touch.
               </h3>
-              <p className="text-cream/55">
-                I&rsquo;ve sent you a note with my direct WhatsApp and email.
-                Looking forward to working together.
+              <p className="text-cream/55 mb-8">
+                Agent to agent, the quickest start is a direct message — your
+                details are already filled in, just hit send.
+              </p>
+
+              {mutation.data?.whatsappUrl && (
+                <a
+                  href={mutation.data.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleWhatsAppHandoff}
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 mb-6 bg-green-500 hover:bg-green-400 text-white font-semibold transition-colors duration-300 shadow-lg shadow-green-500/25"
+                >
+                  <MessageCircle size={20} fill="white" />
+                  <span>Continue on WhatsApp</span>
+                  <ArrowRight size={16} />
+                </a>
+              )}
+
+              <p className="text-cream/40 text-xs leading-relaxed">
+                Either way, I&rsquo;ve sent you a note with my direct WhatsApp
+                and email. Looking forward to working together.
               </p>
             </div>
           ) : (

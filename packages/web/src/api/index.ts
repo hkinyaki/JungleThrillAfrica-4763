@@ -1,6 +1,9 @@
 import { Hono } from 'hono';
 import { cors } from "hono/cors"
 import { z } from "zod"
+import { desc, eq } from "drizzle-orm"
+import { db } from "./database"
+import * as schema from "./database/schema"
 
 const ENQUIRY_TO = "enquiries@junglethrill.africa"
 const ENQUIRY_FROM = "Safari Enquiries <enquiries@junglethrill.africa>"
@@ -8,6 +11,7 @@ const PARTNER_TO = "partners@junglethrill.africa"
 const HUGO_FROM = "Hugo <hugo@junglethrill.africa>"
 const HUGO_EMAIL = "hugo@junglethrill.africa"
 const RESEND_ENDPOINT = "https://api.resend.com/emails"
+const HUGO_WHATSAPP = "255655260925"
 
 const enquirySchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -174,6 +178,94 @@ async function sendEmail(payload: {
   return res.json()
 }
 
+/**
+ * Instant phone notification via Telegram.
+ *
+ * Deliberately NOT the WhatsApp Cloud API: registering Hugo's number there
+ * would remove it from the WhatsApp app on his phone. Telegram is free, has no
+ * per-message cost and burns no phone number. No-ops silently when unset.
+ */
+async function pingPhone(d: Enquiry): Promise<boolean> {
+  const token = process.env.TELEGRAM_BOT_TOKEN
+  const chatId = process.env.TELEGRAM_CHAT_ID
+  if (!token || !chatId) return false
+
+  const label =
+    d.source === "partner-enquiry"
+      ? "New PARTNER enquiry"
+      : d.source === "overland-waitlist"
+        ? "New OVERLAND waitlist signup"
+        : "New SAFARI enquiry"
+
+  const lines = [
+    `*${label}*`,
+    "",
+    `*Name:* ${d.name}`,
+    `*Email:* ${d.email}`,
+  ]
+  if (d.contact) lines.push(`*Phone:* ${d.contact}`)
+  if (d.agency) lines.push(`*Agency:* ${d.agency}`)
+  if (d.country) lines.push(`*Market:* ${d.country}`)
+  if (d.journeyTitle) lines.push(`*Journey:* ${d.journeyTitle}`)
+  if (d.travelDate) lines.push(`*Dates:* ${d.travelDate}`)
+  if (d.groupSize) lines.push(`*Group:* ${d.groupSize}`)
+  if (d.message) lines.push("", `_${d.message}_`)
+
+  // A tappable chat link when they left a phone number.
+  const digits = d.contact.replace(/[^0-9]/g, "")
+  if (digits.length >= 9) {
+    lines.push("", `[Open WhatsApp chat](https://wa.me/${digits})`)
+  }
+  lines.push("", `[Reply by email](mailto:${d.email})`)
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: lines.join("\n"),
+        parse_mode: "Markdown",
+        disable_web_page_preview: true,
+      }),
+    })
+    if (!res.ok) {
+      const detail = await res.text().catch(() => "")
+      console.error(`Telegram ${res.status}: ${detail}`)
+      return false
+    }
+    return true
+  } catch (err) {
+    console.error("Telegram ping failed:", err)
+    return false
+  }
+}
+
+/**
+ * Prefilled wa.me link handed back to the visitor after a successful submit.
+ * Built server-side so the message format lives in exactly one place.
+ */
+function buildWhatsAppUrl(d: Enquiry): string {
+  const parts: string[] = []
+  if (d.source === "partner-enquiry") {
+    parts.push("Hi Hugo, I've just sent a partner enquiry through your website.")
+    if (d.agency) parts.push(`Agency: ${d.agency}`)
+    if (d.country) parts.push(`Market: ${d.country}`)
+  } else if (d.source === "overland-waitlist") {
+    parts.push("Hi Hugo, I've just joined the JTA Overland waitlist on your website.")
+  } else {
+    parts.push("Hi Hugo, I've just sent an enquiry through your website.")
+  }
+
+  parts.push(`Name: ${d.name}`)
+  if (d.journeyTitle) parts.push(`Journey: ${d.journeyTitle}`)
+  if (d.travelDate) parts.push(`Travel dates: ${d.travelDate}`)
+  if (d.groupSize) parts.push(`Group size: ${d.groupSize}`)
+  if (d.message) parts.push("", d.message)
+
+  return `https://wa.me/${HUGO_WHATSAPP}?text=${encodeURIComponent(parts.join("\n"))}`
+}
+
 const app = new Hono()
   .basePath('api')
   .use(cors({ origin: (origin) => origin ?? "*", credentials: true, exposeHeaders: ["set-auth-token"] }))
@@ -193,69 +285,130 @@ const app = new Hono()
       return c.json({ ok: false, error: msg }, 400)
     }
     const data = parsed.data
+    const isPartner = data.source === "partner-enquiry"
 
-    // ===== Partner / travel-agent enquiry =====
-    if (data.source === "partner-enquiry") {
+    // ===== 1. PERSIST FIRST =====
+    // The lead is saved before any notification is attempted, so an outage on
+    // Resend or Telegram can never lose it. A DB failure must not block the
+    // lead either — log it and carry on with the notifications.
+    const id = crypto.randomUUID()
+    let stored = false
+    try {
+      await db.insert(schema.enquiries).values({
+        id,
+        source: data.source,
+        name: data.name,
+        email: data.email,
+        contact: data.contact,
+        travelDate: data.travelDate,
+        groupSize: data.groupSize,
+        message: data.message,
+        journeyTitle: data.journeyTitle,
+        journeySummary: data.journeySummary,
+        agency: data.agency,
+        country: data.country,
+      })
+      stored = true
+    } catch (err) {
+      console.error("Enquiry DB insert failed:", err)
+    }
+
+    // ===== 2. EMAIL — unchanged addresses, templates and reply-to logic =====
+    let emailSent = false
+    try {
+      await sendEmail({
+        from: ENQUIRY_FROM,
+        to: isPartner ? PARTNER_TO : ENQUIRY_TO,
+        reply_to: data.email,
+        subject: isPartner
+          ? `New partner enquiry — ${data.agency || data.name}`
+          : data.source === "overland-waitlist"
+            ? `New JTA Overland interest — ${data.name}`
+            : `New safari enquiry — ${data.name}${data.journeyTitle ? ` (${data.journeyTitle})` : ""}`,
+        html: isPartner ? partnerBusinessHtml(data) : businessHtml(data),
+      })
+      emailSent = true
+    } catch (err) {
+      console.error("Enquiry notification email failed:", err)
+    }
+
+    // Auto-reply to the enquirer. Never fails the request.
+    try {
+      await sendEmail({
+        from: isPartner ? HUGO_FROM : ENQUIRY_FROM,
+        to: data.email,
+        reply_to: isPartner ? HUGO_EMAIL : ENQUIRY_TO,
+        subject: isPartner
+          ? "Let's build something together — welcome"
+          : "Your safari enquiry — I'll be in touch shortly",
+        html: isPartner ? partnerCustomerHtml(data) : customerHtml(data),
+      })
+    } catch (err) {
+      console.error("Auto-reply failed:", err)
+    }
+
+    // ===== 3. INSTANT PHONE PING =====
+    const pingSent = await pingPhone(data)
+
+    // Record what actually went out. Best-effort.
+    if (stored) {
       try {
-        // 1. Notify Hugo's partner inbox — reply-to goes to the agent.
-        await sendEmail({
-          from: ENQUIRY_FROM,
-          to: PARTNER_TO,
-          reply_to: data.email,
-          subject: `New partner enquiry — ${data.agency || data.name}`,
-          html: partnerBusinessHtml(data),
-        })
-
-        // 2. Personal auto-reply FROM Hugo so it feels human.
-        try {
-          await sendEmail({
-            from: HUGO_FROM,
-            to: data.email,
-            reply_to: HUGO_EMAIL,
-            subject: "Let's build something together — welcome",
-            html: partnerCustomerHtml(data),
-          })
-        } catch (err) {
-          console.error("Partner auto-reply failed:", err)
-        }
-
-        return c.json({ ok: true }, 200)
+        await db
+          .update(schema.enquiries)
+          .set({ emailSent, pingSent })
+          .where(eq(schema.enquiries.id, id))
       } catch (err) {
-        console.error("Partner enquiry send failed:", err)
-        return c.json({ ok: false, error: "Could not send your message. Please email partners@junglethrill.africa directly." }, 502)
+        console.error("Enquiry status update failed:", err)
       }
     }
 
+    // ===== 4. Only a total failure is an error =====
+    // If the row is saved, or any notification landed, the lead is safe.
+    if (!stored && !emailSent && !pingSent) {
+      return c.json(
+        {
+          ok: false,
+          error: isPartner
+            ? "Could not send your message. Please email partners@junglethrill.africa directly."
+            : "Could not send your enquiry. Please email enquiries@junglethrill.africa directly.",
+        },
+        502,
+      )
+    }
+
+    return c.json({ ok: true, id, whatsappUrl: buildWhatsAppUrl(data) }, 200)
+  })
+  // Records that the visitor actually tapped through to WhatsApp.
+  .post('/enquiry/:id/whatsapp-opened', async (c) => {
+    const id = c.req.param('id')
     try {
-      // 1. Notify the business — reply-to goes to the customer.
-      await sendEmail({
-        from: ENQUIRY_FROM,
-        to: ENQUIRY_TO,
-        reply_to: data.email,
-        subject:
-          data.source === "overland-waitlist"
-            ? `New JTA Overland interest — ${data.name}`
-            : `New safari enquiry — ${data.name}${data.journeyTitle ? ` (${data.journeyTitle})` : ""}`,
-        html: businessHtml(data),
-      })
-
-      // 2. Auto-reply to the customer. Don't fail the whole request if this bounces.
-      try {
-        await sendEmail({
-          from: ENQUIRY_FROM,
-          to: data.email,
-          reply_to: ENQUIRY_TO,
-          subject: "Your safari enquiry — I'll be in touch shortly",
-          html: customerHtml(data),
-        })
-      } catch (err) {
-        console.error("Auto-reply failed:", err)
-      }
-
+      await db
+        .update(schema.enquiries)
+        .set({ whatsappOpened: true })
+        .where(eq(schema.enquiries.id, id))
       return c.json({ ok: true }, 200)
     } catch (err) {
-      console.error("Enquiry send failed:", err)
-      return c.json({ ok: false, error: "Could not send your enquiry. Please email enquiries@junglethrill.africa directly." }, 502)
+      console.error("whatsapp-opened update failed:", err)
+      return c.json({ ok: false }, 500)
+    }
+  })
+  // Private lead list for /studio/enquiries. Passphrase-gated.
+  .get('/enquiries', async (c) => {
+    const key = process.env.ENQUIRIES_ACCESS_KEY
+    if (!key) return c.json({ ok: false, error: "Access key not configured" }, 503)
+    if (c.req.query('key') !== key) {
+      return c.json({ ok: false, error: "Wrong passphrase" }, 401)
+    }
+    try {
+      const rows = await db
+        .select()
+        .from(schema.enquiries)
+        .orderBy(desc(schema.enquiries.createdAt))
+        .limit(500)
+      return c.json({ ok: true, enquiries: rows }, 200)
+    } catch (err) {
+      console.error("Enquiry list failed:", err)
+      return c.json({ ok: false, error: "Could not load enquiries" }, 500)
     }
   });
 

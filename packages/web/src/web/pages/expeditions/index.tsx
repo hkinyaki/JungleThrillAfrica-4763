@@ -9,6 +9,7 @@ import {
   MapPin,
   Mountain,
   CheckCircle2,
+  MessageCircle,
 } from "lucide-react";
 import Navbar from "../../components/navbar";
 import Footer from "../../components/footer";
@@ -30,7 +31,12 @@ export default function ExpeditionsPage() {
           source: "overland-waitlist",
         },
       });
-      const data = (await res.json()) as { ok: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok: boolean;
+        error?: string;
+        id?: string;
+        whatsappUrl?: string;
+      };
       if (!res.ok || !data.ok) {
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
@@ -41,6 +47,18 @@ export default function ExpeditionsPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     mutation.mutate();
+  };
+
+  // Waitlist signup tapped through to WhatsApp from the success screen.
+  const handleWhatsAppHandoff = () => {
+    const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+    w.gtag?.("event", "whatsapp_click", { source: "overland_success" });
+
+    const id = mutation.data?.id;
+    if (!id) return;
+    void api.enquiry[":id"]["whatsapp-opened"]
+      .$post({ param: { id } })
+      .catch(() => {});
   };
 
   return (
@@ -233,9 +251,27 @@ export default function ExpeditionsPage() {
               <h3 className="font-display text-2xl font-bold text-cream mb-2">
                 You're on the list.
               </h3>
-              <p className="text-cream/55">
-                When the first convoy is ready, you'll hear from us before
-                anyone else.
+              <p className="text-cream/55 mb-8">
+                Want first pick of the seats? Send me a message directly — your
+                details are already filled in, just hit send.
+              </p>
+
+              {mutation.data?.whatsappUrl && (
+                <a
+                  href={mutation.data.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleWhatsAppHandoff}
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 mb-6 bg-green-500 hover:bg-green-400 text-white font-semibold transition-colors duration-300 shadow-lg shadow-green-500/25"
+                >
+                  <MessageCircle size={20} fill="white" />
+                  <span>Continue on WhatsApp</span>
+                </a>
+              )}
+
+              <p className="text-cream/40 text-xs leading-relaxed">
+                Either way, when the first convoy is ready you&rsquo;ll hear
+                from us before anyone else.
               </p>
             </div>
           ) : (
