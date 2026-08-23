@@ -197,48 +197,59 @@ async function pingPhone(d: Enquiry): Promise<boolean> {
         ? "New OVERLAND waitlist signup"
         : "New SAFARI enquiry"
 
+  // HTML parse mode, not Markdown. Legacy Markdown throws "can't parse
+  // entities" whenever a name or message contains a stray * _ [ ] ` — which
+  // real enquiries do. HTML only needs & < > escaped, so it can't be broken
+  // by visitor input.
   const lines = [
-    `*${label}*`,
+    `<b>${esc(label)}</b>`,
     "",
-    `*Name:* ${d.name}`,
-    `*Email:* ${d.email}`,
+    `<b>Name:</b> ${esc(d.name)}`,
+    `<b>Email:</b> ${esc(d.email)}`,
   ]
-  if (d.contact) lines.push(`*Phone:* ${d.contact}`)
-  if (d.agency) lines.push(`*Agency:* ${d.agency}`)
-  if (d.country) lines.push(`*Market:* ${d.country}`)
-  if (d.journeyTitle) lines.push(`*Journey:* ${d.journeyTitle}`)
-  if (d.travelDate) lines.push(`*Dates:* ${d.travelDate}`)
-  if (d.groupSize) lines.push(`*Group:* ${d.groupSize}`)
-  if (d.message) lines.push("", `_${d.message}_`)
+  if (d.contact) lines.push(`<b>Phone:</b> ${esc(d.contact)}`)
+  if (d.agency) lines.push(`<b>Agency:</b> ${esc(d.agency)}`)
+  if (d.country) lines.push(`<b>Market:</b> ${esc(d.country)}`)
+  if (d.journeyTitle) lines.push(`<b>Journey:</b> ${esc(d.journeyTitle)}`)
+  if (d.travelDate) lines.push(`<b>Dates:</b> ${esc(d.travelDate)}`)
+  if (d.groupSize) lines.push(`<b>Group:</b> ${esc(d.groupSize)}`)
+  if (d.message) lines.push("", `<i>${esc(d.message)}</i>`)
 
   // A tappable chat link when they left a phone number.
   const digits = d.contact.replace(/[^0-9]/g, "")
   if (digits.length >= 9) {
-    lines.push("", `[Open WhatsApp chat](https://wa.me/${digits})`)
+    lines.push("", `<a href="https://wa.me/${digits}">Open WhatsApp chat</a>`)
   }
-  lines.push("", `[Reply by email](mailto:${d.email})`)
+  lines.push("", `<a href="mailto:${esc(d.email)}">Reply by email</a>`)
 
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: lines.join("\n"),
-        parse_mode: "Markdown",
-        disable_web_page_preview: true,
-      }),
-    })
-    if (!res.ok) {
+  const payload = JSON.stringify({
+    chat_id: chatId,
+    text: lines.join("\n"),
+    parse_mode: "HTML",
+    disable_web_page_preview: true,
+  })
+
+  // Two attempts: transient socket resets ("other side closed") are common on
+  // outbound calls from the host and would otherwise silently drop the ping.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      })
+      if (res.ok) return true
+
       const detail = await res.text().catch(() => "")
-      console.error(`Telegram ${res.status}: ${detail}`)
-      return false
+      console.error(`Telegram ${res.status} (attempt ${attempt}): ${detail}`)
+      // 4xx is a bad request — retrying sends the identical body, so don't.
+      if (res.status >= 400 && res.status < 500) return false
+    } catch (err) {
+      console.error(`Telegram ping failed (attempt ${attempt}):`, err)
     }
-    return true
-  } catch (err) {
-    console.error("Telegram ping failed:", err)
-    return false
+    if (attempt === 1) await new Promise((r) => setTimeout(r, 500))
   }
+  return false
 }
 
 /**
