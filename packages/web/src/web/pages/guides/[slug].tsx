@@ -106,6 +106,7 @@ export default function GuideDetailPage() {
         path={`/guides/${guide.slug}`}
         image={guide.heroImage}
         type="article"
+        appendSiteName={false}
         jsonLd={
           faqJsonLd
             ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd]

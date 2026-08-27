@@ -87,6 +87,7 @@ export default function JourneyDetailPage() {
         path={`/journeys/${journey.slug}`}
         image={journey.heroImage}
         type="article"
+        appendSiteName={false}
         jsonLd={[journeyJsonLd, breadcrumbJsonLd]}
       />
       <Navbar />

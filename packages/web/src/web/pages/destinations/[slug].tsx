@@ -89,6 +89,7 @@ export default function DestinationDetailPage() {
         path={`/destinations/${dest.slug}`}
         image={dest.heroImage}
         type="article"
+        appendSiteName={false}
         jsonLd={jsonLd}
       />
       <Navbar />

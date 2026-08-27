@@ -34,7 +34,7 @@ export const guides: Guide[] = [
     slug: "best-time-to-visit-serengeti",
     title: "Best Time to Visit the Serengeti & See the Great Migration",
     metaTitle:
-      "Best Time to Visit the Serengeti — Great Migration Month-by-Month",
+      "Best Time to Visit the Serengeti — Month-by-Month Guide",
     metaDescription:
       "When is the best time to visit the Serengeti? A month-by-month guide to the Great Migration, river crossings, calving season and the dry-season game viewing — from a guide who lives in Tanzania.",
     excerpt:
@@ -91,7 +91,7 @@ export const guides: Guide[] = [
   {
     slug: "tanzania-safari-cost",
     title: "How Much Does a Tanzania Safari Cost? A Real Breakdown",
-    metaTitle: "How Much Does a Tanzania Safari Cost? Honest 2026 Price Guide",
+    metaTitle: "How Much Does a Tanzania Safari Cost? 2026 Price Guide",
     metaDescription:
       "A clear, honest breakdown of Tanzania safari costs — what drives the price, what's included, and how to get the best value. Written by a Tanzania-based safari planner.",
     excerpt:
@@ -198,7 +198,7 @@ export const guides: Guide[] = [
   {
     slug: "first-time-safari-guide",
     title: "A First-Time Safari Guide to Tanzania",
-    metaTitle: "First-Time Tanzania Safari Guide — Everything You Need to Know",
+    metaTitle: "First-Time Tanzania Safari Guide — What You Need to Know",
     metaDescription:
       "Planning your first Tanzania safari? A friendly first-timer's guide covering when to go, what to pack, how it works, costs, health and what a day on safari is really like.",
     excerpt:
@@ -259,7 +259,7 @@ export const guides: Guide[] = [
     slug: "great-migration-river-crossings",
     title: "The Great Migration: Where and When to See the River Crossings",
     metaTitle:
-      "Great Migration River Crossings — Where & When to See Them (2026)",
+      "Great Migration River Crossings — Where & When (2026)",
     metaDescription:
       "Where and when to see the Great Migration river crossings in Tanzania. How the Mara River crossings work, the best months and regions, and how many days you need.",
     excerpt:

@@ -19,6 +19,14 @@ export interface SeoProps {
   /** Optional JSON-LD structured data object(s). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /**
+   * Append " | Jungle Thrill Africa" to the title. Default true.
+   * Set false on detail pages (journeys, destinations, guides) whose own
+   * titles are long and keyword-led — the 23-char suffix pushed them past
+   * Google's ~60-char display cap and got them truncated in the SERP.
+   * Google appends the site name itself, and og:site_name still carries it.
+   */
+  appendSiteName?: boolean;
 }
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
@@ -53,13 +61,15 @@ export default function Seo({
   type = "website",
   jsonLd,
   noindex = false,
+  appendSiteName = true,
 }: SeoProps) {
   useEffect(() => {
     const canonical = canonicalFor(path);
     const ogImage = image ? absoluteUrl(image) : DEFAULT_OG_IMAGE;
-    const fullTitle = title.includes(SITE_NAME)
-      ? title
-      : `${title} | ${SITE_NAME}`;
+    const fullTitle =
+      !appendSiteName || title.includes(SITE_NAME)
+        ? title
+        : `${title} | ${SITE_NAME}`;
 
     document.title = fullTitle;
 
@@ -97,7 +107,7 @@ export default function Seo({
       script.text = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, path, image, type, jsonLd, noindex]);
+  }, [title, description, path, image, type, jsonLd, noindex, appendSiteName]);
 
   return null;
 }
