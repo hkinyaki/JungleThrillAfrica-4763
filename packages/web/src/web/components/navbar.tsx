@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ChevronDown } from "lucide-react";
+import WhatsAppCta from "./whatsapp-cta";
 
 const travelLinks = [
   { label: "Destinations", href: "/destinations" },
@@ -139,12 +140,13 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <Link
-              href="/contact"
+            <WhatsAppCta
+              message="Hi Hugo, I'm on your site and I'd like to talk about planning a Tanzania safari."
+              source="navbar_desktop"
+              label="Chat with Hugo"
+              showIcon={false}
               className="ml-4 px-6 py-2.5 bg-gold text-dark text-sm font-bold tracking-[0.1em] uppercase hover:bg-gold-light transition-colors duration-300"
-            >
-              Chat with Hugo
-            </Link>
+            />
           </div>
 
           {/* Mobile Toggle */}
@@ -211,12 +213,14 @@ export default function Navbar() {
               </Link>
             ))}
 
-            <Link
-              href="/contact"
+            <WhatsAppCta
+              message="Hi Hugo, I'm on your site and I'd like to talk about planning a Tanzania safari."
+              source="navbar_mobile"
+              label="Chat with Hugo"
+              showIcon={false}
+              onClick={() => setMobileOpen(false)}
               className="block w-full text-center px-6 py-3 bg-gold text-dark font-bold tracking-[0.1em] uppercase text-sm"
-            >
-              Chat with Hugo
-            </Link>
+            />
           </div>
         </div>
       )}
