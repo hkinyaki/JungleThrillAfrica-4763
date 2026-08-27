@@ -8,6 +8,11 @@ export interface Faq {
   a: string;
 }
 
+export interface GearNote {
+  summary: string;
+  bullets: string[];
+}
+
 export interface Destination {
   slug: string;
   name: string;
@@ -25,6 +30,8 @@ export interface Destination {
   deepDive?: DeepDiveSection[];
   /** Optional FAQ block — also emitted as FAQPage JSON-LD. */
   faqs?: Faq[];
+  /** Optional camera & gear note, linking through to the gear guide. */
+  gearNote?: GearNote;
 }
 
 export const destinations: Destination[] = [
@@ -55,6 +62,16 @@ export const destinations: Destination[] = [
       "your-first-time",
     ],
     heroImage: "/images/serengeti.webp",
+    gearNote: {
+      summary:
+        "The Serengeti is a long-lens park. Sightings are often way out across open grass, so reach matters here more than anywhere else on the northern circuit — but keep something wide on a second body, because those skies are half the picture.",
+      bullets: [
+        "Reach: 400-600mm on full frame, or a 100-400mm on a crop-sensor body for roughly the same effective pull",
+        "Wide: a 24-70mm for plains, skies and the acacia-on-the-horizon frames a long lens cannot hold",
+        "Shutter: 1/1000s or faster from an idling vehicle, 1/2000s for birds and migration action",
+        "Dust: June to October is fine dust everywhere — blower, bags, and no lens changes in the wind",
+      ],
+    },
     deepDive: [
       {
         heading: "What a Serengeti safari is really like",
@@ -120,6 +137,16 @@ export const destinations: Destination[] = [
       "room-to-breathe",
     ],
     heroImage: "/images/ngorongoro.webp",
+    gearNote: {
+      summary:
+        "The crater asks for the widest and the longest lens you own in the same morning: game often close on the floor, and a caldera no telephoto can begin to contain from the rim.",
+      bullets: [
+        "Wide: a 16-35mm for the caldera from the rim — nothing else holds that scale",
+        "Long: a 100-400mm is plenty down on the floor; animals are usually far closer than in the Serengeti",
+        "Cold: the rim sits around 2,300 metres and dawn can be near freezing — keep spare batteries in an inside pocket",
+        "Light: the floor flattens and hazes by mid-morning, so the first two hours are the photographic ones",
+      ],
+    },
     deepDive: [
       {
         heading: "A whole world inside a crater",
@@ -185,6 +212,16 @@ export const destinations: Destination[] = [
       "your-first-time",
     ],
     heroImage: "/images/tarangire.webp",
+    gearNote: {
+      summary:
+        "Tarangire is the park where a single lens will let you down. Thousand-year-old baobabs need width, and the elephant herds walk close enough to overflow a 70-200mm.",
+      bullets: [
+        "Wide: a 16-35mm or 24-70mm for baobabs and herds set in the landscape",
+        "Mid: a 70-200mm is the workhorse here, because the elephants come close",
+        "Long: a 100-400mm for the far riverbank and the birdlife — over 500 species recorded",
+        "Dust: dry-season Tarangire is dusty; change lenses inside a bag, never in an open vehicle",
+      ],
+    },
     deepDive: [
       {
         heading: "The park of giants — elephants and baobabs",
@@ -250,6 +287,16 @@ export const destinations: Destination[] = [
       "for-the-seasoned",
     ],
     heroImage: "/images/ruaha.webp",
+    gearNote: {
+      summary:
+        "Ruaha is long-lens country with a dust problem. Sightings are frequently across a wide sand river, the light at the edges of the day is when the predators move, and the deep dry season is the dustiest of any park I send people to.",
+      bullets: [
+        "Reach: 400mm minimum, 500-600mm if you can carry it",
+        "Low light: a lens faster than f/6.3 genuinely earns its weight at dawn and dusk here",
+        "Dust: rocket blower, zip-lock bags, spare cards, and lens changes only inside a closed bag",
+        "Fly-in: Ruaha is reached by light aircraft, so pack soft-sided — I confirm the exact weight allowance for your itinerary",
+      ],
+    },
     deepDive: [
       {
         heading: "Why a Ruaha safari is different",
@@ -321,6 +368,16 @@ export const destinations: Destination[] = [
       "for-the-seasoned",
     ],
     heroImage: "/images/nyerere.jpg",
+    gearNote: {
+      summary:
+        "Nyerere is the park where your kit has to work from a boat and on foot, not just from a vehicle seat. Water and humidity are the risk here rather than dust, and weight matters the moment you start walking.",
+      bullets: [
+        "Boat: a 100-400mm handheld with stabilisation on, shutter 1/1600s or faster — the boat moves even when it feels still",
+        "Close water work: a 24-70mm for hippo pods, sandbanks and low river light",
+        "Protection: a dry bag, a polarising filter for glare, and one cloth you keep dry",
+        "Walking: whatever you carry on foot you carry for two hours — one body, one lens, no bag full of options",
+      ],
+    },
     deepDive: [
       {
         heading: "Nyerere or Selous? Why you'll see both names",
@@ -410,6 +467,16 @@ export const destinations: Destination[] = [
       "find-your-quiet",
     ],
     heroImage: "/images/zanzibar.jpg",
+    gearNote: {
+      summary:
+        "Zanzibar needs almost no reach and a lot of protection. Salt, sand and humidity do the damage here, and Stone Town is a walk-around lens rather than a wildlife one.",
+      bullets: [
+        "Streets: a 24-70mm, or a single 35mm-equivalent prime, is all Stone Town asks for",
+        "Salt and sand: wipe everything down daily and keep the bag zipped on the beach",
+        "Condensation: stepping from an air-conditioned room into humid air fogs lenses — let gear acclimatise inside the bag first",
+        "Water: a simple waterproof housing or an action camera does more here than another lens",
+      ],
+    },
   },
 ];
 

@@ -1,5 +1,12 @@
 import { Link, useParams } from "wouter";
-import { ArrowRight, ArrowLeft, Star, Calendar, Heart } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  Star,
+  Calendar,
+  Heart,
+  Camera,
+} from "lucide-react";
 import Navbar from "../../components/navbar";
 import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/whatsapp-button";
@@ -171,6 +178,43 @@ export default function DestinationDetailPage() {
           </p>
         </div>
       </section>
+
+      {/* CAMERA & GEAR */}
+      {dest.gearNote && (
+        <section className="py-16 md:py-20 bg-surface border-t border-gold/10">
+          <div className="max-w-3xl mx-auto px-6 lg:px-8">
+            <div className="flex items-center gap-3 mb-5">
+              <Camera size={18} className="text-gold" />
+              <p className="text-gold text-xs tracking-[0.2em] uppercase">
+                What to Bring
+              </p>
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-cream mb-6">
+              Camera &amp; Gear for {dest.shortName}
+            </h2>
+            <p className="text-cream/75 text-lg leading-relaxed font-light mb-8">
+              {dest.gearNote.summary}
+            </p>
+            <ul className="space-y-4 mb-8">
+              {dest.gearNote.bullets.map((b, i) => (
+                <li key={i} className="flex items-start gap-4">
+                  <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 bg-gold" />
+                  <span className="text-cream/75 text-lg leading-relaxed">
+                    {b}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/guides/safari-camera-gear"
+              className="inline-flex items-center gap-1.5 text-gold text-sm tracking-[0.05em] hover:text-cream transition-colors duration-300"
+            >
+              Read the full safari camera &amp; gear guide
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* DEEP DIVE */}
       {dest.deepDive && dest.deepDive.length > 0 && (

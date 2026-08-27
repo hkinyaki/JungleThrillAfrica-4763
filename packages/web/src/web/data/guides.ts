@@ -791,6 +791,221 @@ export const guides: Guide[] = [
       "southern-circuit-safari-experience",
     ],
   },
+  {
+    slug: "safari-camera-gear",
+    title: "Safari Camera Gear for Tanzania — What to Actually Bring",
+    metaTitle: "Safari Camera Gear — Tanzania Lens & Packing Guide",
+    metaDescription:
+      "What camera gear to bring on a Tanzania safari: focal lengths for far and close subjects, video, dust, power and per-park notes, from Hugo in Tanzania.",
+    excerpt:
+      "Focal lengths for distant and close subjects, video settings, dust and power, boat days, luggage limits, and what each park asks for. No brand names, just what works out here.",
+    heroImage: "/images/photographer.webp",
+    readTime: "12 min read",
+    updated: "2026-08-27",
+    intro:
+      "Almost every message I get about photography starts the same way: what camera do I need? The honest answer is that the body matters far less than having the right focal lengths and understanding how a safari vehicle actually behaves. So here is what I tell people from camp, in plain terms — what to bring for far subjects, for close ones, for video, and what the dust, the light and the luggage limits will do to your plans.",
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "If you bring one lens, make it a 100-400mm zoom. It covers most of what a safari throws at you and it is the single most useful piece of glass in a game vehicle.",
+          "If you can bring two bodies, put a long zoom on one and something wide — a 24-70mm — on the other, and leave them both mounted. That one decision solves more problems than any camera upgrade, because it means you never have to change a lens in a moving, dusty vehicle.",
+        ],
+        bullets: [
+          "One lens: a 100-400mm, or a 150-600mm if you can carry the weight",
+          "Two lenses: 100-400mm plus 24-70mm",
+          "Serious about it: add a 16-35mm for landscapes and a second body so nothing gets swapped in the dust",
+          "Video: an action camera you can mount on the vehicle, plus spare batteries and fast cards",
+        ],
+      },
+      {
+        heading: "Reach — photographing animals at distance",
+        paragraphs: [
+          "Out on the open plains, most sightings are further away than they look. A lion resting under a tree 80 metres off fills very little of the frame at 200mm. For distant subjects — cats across grass, birds, anything you cannot get close to — you want 400mm to 600mm on a full-frame body.",
+          "This is where a crop-sensor camera is an advantage rather than a compromise. An APS-C body applies roughly a 1.5x or 1.6x crop factor, so a 100-400mm gives you around 150-600mm of effective reach on the same lens. Photographers arrive apologising for their crop body; on safari it is often the smarter tool.",
+          "Two cautions. Teleconverters add reach but cost you around a stop of light, which hurts at dawn and dusk when the animals are actually moving. And the variable-aperture zooms that end at f/6.3 are wonderful in daylight and genuinely difficult in the first and last hour of the day — which is exactly when the best sightings happen. Know that before you rely on one.",
+        ],
+      },
+      {
+        heading: "Close range — the mistake almost everyone makes",
+        paragraphs: [
+          "The most common regret I hear has nothing to do with reach. It is from people who brought one long lens and nothing else, and then an elephant walked up beside the vehicle and would not fit in the frame.",
+          "Animals here come close. Really close. In Ngorongoro and Tarangire especially you will have sightings at ten or fifteen metres, and at 400mm you are photographing an ear. A 24-70mm covers close animals, camp life, portraits and the whole feeling of the trip. A 70-200mm is the ideal in-between and lives on a lot of my guests cameras.",
+          "Then there is landscape, which people forget entirely. Baobabs in Tarangire, the crater seen from the rim, the plains going gold at six in the evening — a 16-35mm is the lens that brings those home.",
+        ],
+      },
+      {
+        heading: "Settings that work from a safari vehicle",
+        paragraphs: [
+          "A game vehicle is not a tripod. Even parked, the engine idles and the chassis vibrates, and that vibration is behind most of the soft images people cannot explain afterwards. Ask for the engine to be cut once you are settled on a sighting — it costs nothing and it changes your hit rate.",
+        ],
+        bullets: [
+          "Shutter 1/1000s or faster for general wildlife; 1/2000s for birds in flight and running animals",
+          "From a boat or on rough ground: 1/1600s minimum, with stabilisation switched on",
+          "Aperture f/5.6 to f/8 when you want the whole animal sharp; wider when you want the background to fall away",
+          "Do not fear ISO — 3200 to 6400 is entirely usable on a modern body, and a slightly noisy sharp frame beats a clean blurred one",
+          "Continuous autofocus and burst mode as your default, not your special occasion",
+        ],
+      },
+      {
+        heading: "Shooting video on safari",
+        paragraphs: [
+          "With video people underestimate the logistics rather than the skill. Shooting 4K changes three things at once: it needs faster memory cards, it drains batteries roughly three to four times quicker than stills, and it fills storage at a rate that surprises everybody by day three.",
+          "Cards need sustained write speed, not just a big number on the label — look for a V30 rating or better, V60 for high-bitrate 4K, and U3 as a minimum. A card that is perfectly fine for stills can drop frames on video.",
+        ],
+        bullets: [
+          "25 or 30fps for a natural look; 50 or 60fps if you want to slow it down afterwards",
+          "Vehicle vibration shows up as rolling-shutter wobble on video far more visibly than it blurs stills — film with the engine off",
+          "Wind across an open vehicle ruins built-in microphones; either plan to add sound later or bring a small windshield",
+          "Batteries: three or four for any body you are shooting video on, not one spare",
+        ],
+      },
+      {
+        heading: "Mounting on the vehicle — tripods and action cameras",
+        paragraphs: [
+          "You will read a lot of advice online about packing a beanbag. I am going to tell you not to bother — I have never needed one out here. What actually works is a tripod or a clamp head mounted on the vehicle while you are stationary on a long sighting. It gives a heavy lens a stable platform without you holding its weight for an hour.",
+          "The other thing worth its space is an action camera. Mounted on the vehicle it records the drive itself — the dust, the track, the moment everyone turns their heads at once — and that footage tends to become the film people actually watch when they get home. Set it running and forget about it.",
+        ],
+      },
+      {
+        heading: "Dust — the thing that really damages gear",
+        paragraphs: [
+          "In the dry season, dust is the genuine threat to your equipment. It is fine, it is everywhere, and it gets into lens mounts and onto sensors within seconds when the wind is up. Nothing else in this guide matters more than this: do not change lenses in an open vehicle in the wind.",
+        ],
+        bullets: [
+          "Change lenses inside a closed bag, in a vehicle with the roof down, or back at camp",
+          "Carry a rocket blower and use it — never wipe a dusty sensor or front element with cloth, you are grinding grit into glass",
+          "Keep bodies and lenses in zip-lock or dry bags inside your camera bag between drives",
+          "A clear or UV filter is a cheap sacrificial front surface",
+          "Keep the mount facing down whenever a lens is off, and cap everything the moment it comes away",
+        ],
+      },
+      {
+        heading: "Power and storage",
+        paragraphs: [
+          "Most of the camps I put people in run on solar, which means the inverter has hours rather than running all night, and charging often happens in the mess tent rather than in your room. Plan around that instead of being surprised by it.",
+        ],
+        bullets: [
+          "Tanzania runs on 230V, 50Hz, with plug types D and G — bring the right adapter",
+          "A power bank is the single most useful accessory in a solar camp",
+          "Bring more batteries than you think you need: cold dawns and video both eat them",
+          "A RAW file is roughly 30 to 60MB, and a ten-day trip can easily run to three or six thousand frames — plan for 256GB and up",
+          "Several smaller cards beat one large one; if a card fails you lose part of the trip rather than all of it",
+          "Copy everything to a laptop or portable drive in the evenings if you can",
+        ],
+      },
+      {
+        heading: "Boat and water safaris",
+        paragraphs: [
+          "Nyerere is the park where you spend real time on the water, out on the Rufiji and the lakes it feeds, and river work in Ruaha is similar in spirit. A boat is never fully still, so treat it as a moving platform: shutter 1/1600s to 1/2000s, stabilisation on, and shoot in short bursts.",
+          "The reward is the angle. From a boat you are at eye level with hippo, crocodile and everything working the shallows, which is a perspective you simply cannot get from a vehicle. Get low, brace your elbows on your knees rather than on the hull, and let the guide position the boat so the light is behind you.",
+        ],
+        bullets: [
+          "Spray and humidity are the risk here, not dust — a dry bag and one cloth you keep dry",
+          "A polarising filter cuts glare off water noticeably",
+          "Nothing loose on your lap; the river keeps whatever falls in",
+        ],
+      },
+      {
+        heading: "Clothing and colours",
+        paragraphs: [
+          "This counts as gear too, and it affects your photographs more than people expect. Neutral colours — khaki, olive, soft brown, grey — keep you unremarkable to animals, and unremarkable is exactly what you want to be.",
+        ],
+        bullets: [
+          "Avoid bright white: it flares in hard sun and it flags every movement you make",
+          "Avoid black and dark blue — they are known to attract tsetse flies, and you would rather not learn that on day one",
+          "Camouflage clothing is not permitted for civilians in Tanzania, so leave it at home",
+          "Layer properly: the Ngorongoro rim sits around 2,300 metres and dawn can be close to freezing, while the afternoon is hot",
+          "A soft brimmed hat and a buff for dust, and sunglasses you do not mind getting dusty",
+        ],
+      },
+      {
+        heading: "If you are travelling with just a phone",
+        paragraphs: [
+          "Plenty of my guests bring nothing but a phone and go home delighted, so let me be straight about what a phone does well and where it stops.",
+          "It is genuinely excellent at landscapes, camp life, the wide sweep of the plains, sunsets, portraits and video — modern phone video shot from a game vehicle is better than most people expect. Where it stops is reach. Digital zoom is a crop, not a lens, and a lion at 80 metres will look like a lion at 80 metres photographed badly.",
+        ],
+        bullets: [
+          "Shoot the wide scenes and the close subjects, and enjoy them, rather than fighting for distant ones",
+          "Brace the phone against the vehicle frame, and ask for the engine off",
+          "Video usually beats stills on a phone — ten seconds of a herd moving carries more than a soft zoomed photograph",
+          "Clip-on telephoto attachments are limited; a small superzoom compact is a better compromise if reach matters to you",
+          "Ask me about renting a body and a long lens for the days that matter most",
+        ],
+      },
+      {
+        heading: "Luggage limits on fly-in safaris",
+        paragraphs: [
+          "If your itinerary includes a light-aircraft flight — and most southern-circuit trips do — there is a weight limit, and it is stricter than a commercial airline. It is typically around 15 kilograms including hand luggage, in a soft-sided bag with no rigid frame, because bags have to curve into the hold of a small aircraft.",
+          "I will not give you a hard figure here, because it varies by aircraft and route and getting it wrong at the airstrip makes for a genuinely bad morning. Tell me your itinerary and I will confirm the exact allowance for your flights before you pack.",
+        ],
+        bullets: [
+          "Soft bag, no wheels and no frame, if light aircraft are involved",
+          "Camera bodies, lenses and cards travel in your hand luggage, always",
+          "Weigh your camera kit at home — long glass eats an allowance fast",
+          "If the numbers do not work, tell me: renting reach out here is often lighter than flying it in",
+        ],
+      },
+      {
+        heading: "No camera? You can rent one this side",
+        paragraphs: [
+          "Not everyone wants to buy a long lens for one trip, and not everyone wants to carry one halfway around the world. Renting cameras and lenses is possible here, and for some travellers it is simply the sensible answer — you get the reach for the days that need it, without the purchase or the excess baggage.",
+          "If that interests you, message me before your trip is finalised and I will arrange it as part of your itinerary. It works best with notice, because it needs organising properly rather than being picked up on the way to the park.",
+        ],
+      },
+      {
+        heading: "Gear by park — the quick version",
+        paragraphs: [
+          "Every park asks for something slightly different, and each destination page carries a short note of its own. Here is the summary.",
+        ],
+        bullets: [
+          "Serengeti — the longest reach you have; the distances out on those plains are real",
+          "Ngorongoro — wide and long in the same morning: animals close on the floor, the whole caldera from the rim, and a cold dawn",
+          "Tarangire — a 70-200mm for elephants at close range and a wide lens for the baobabs",
+          "Ruaha — long glass and serious dust protection; remote, dry and dusty",
+          "Nyerere — faster shutter speeds for boat work, spray protection, and a light kit for walking safaris",
+          "Zanzibar — a 24-70mm for Stone Town, plus salt, sand and condensation to plan around",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What lens do I need for a Tanzania safari?",
+        a: "If you bring one, a 100-400mm zoom. If you bring two, add a 24-70mm — animals here come close, and the most common regret I hear is from people who packed only a long lens. On a crop-sensor body a 100-400mm gives you roughly 150-600mm of effective reach, which is plenty for the plains.",
+      },
+      {
+        q: "Do I need a beanbag or a tripod on safari?",
+        a: "Skip the beanbag — I have never needed one out here. A tripod or a clamp head mounted on the vehicle while you are stationary is far more useful for a heavy lens, and an action camera mounted on the vehicle is the best way to film the drive itself.",
+      },
+      {
+        q: "How do I protect my camera from dust on safari?",
+        a: "Do not change lenses in an open vehicle in the wind — do it inside a closed bag or back at camp. Carry a rocket blower rather than a cloth, keep gear in zip-lock or dry bags between drives, and fit a clear filter as a sacrificial front surface.",
+      },
+      {
+        q: "What shutter speed should I use for safari wildlife?",
+        a: "1/1000s or faster for general wildlife, 1/2000s for birds in flight and running animals, and 1/1600s or faster from a boat. A vehicle idling vibrates enough to soften images, so ask for the engine off once you are settled on a sighting.",
+      },
+      {
+        q: "How much luggage can I take on a fly-in safari?",
+        a: "Light-aircraft allowances are typically around 15kg including hand luggage, in a soft-sided bag with no rigid frame — but it varies by aircraft and route, so I confirm the exact figure for your itinerary before you pack. Camera bodies and lenses always travel in your hand luggage.",
+      },
+      {
+        q: "Can I rent camera gear in Tanzania?",
+        a: "Yes. Renting a body or a long lens here is possible, and it saves you both the purchase and the baggage weight. Message me before your trip is finalised and I will arrange it as part of your itinerary — it needs organising in advance rather than on the day.",
+      },
+      {
+        q: "Can I get good safari photos with just a phone?",
+        a: "For landscapes, camp life, sunsets and video, absolutely. For distant animals, no — digital zoom is a crop, not reach. Shoot wide with the phone, brace it against the vehicle frame, favour video over zoomed stills, and consider renting a long lens for the days that matter most.",
+      },
+    ],
+    relatedJourneys: ["through-your-lens", "your-first-time", "for-the-seasoned"],
+    relatedDestinations: ["serengeti", "ngorongoro", "tarangire", "ruaha", "nyerere"],
+    relatedGuides: [
+      "first-time-safari-guide",
+      "best-time-to-visit-serengeti",
+      "great-migration-river-crossings",
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {
