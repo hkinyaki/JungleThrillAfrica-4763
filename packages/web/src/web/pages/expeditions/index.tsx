@@ -64,8 +64,8 @@ export default function ExpeditionsPage() {
   return (
     <div className="min-h-screen bg-[#14110d]">
       <Seo
-        title="JTA Overland — Unzipping Tanzania | Coming Soon"
-        description="Rugged convoy road-trips that blend the great parks with Tanzania's hidden corners. Off-grid, unscripted, journey-is-the-point. Be first to know when the first convoy rolls out."
+        title="JTA Overland — Coming Soon"
+        description="Rugged convoy road-trips blending Tanzania's great parks with its hidden corners. Off-grid and unscripted. Be first to know when the first convoy rolls out."
         path="/expeditions"
         image="/images/overland-hero.jpg"
         noindex

@@ -53,8 +53,8 @@ export default function JourneysPage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="Tanzania Safari Journeys — Tailor-Made for You"
-        description="Browse hand-crafted Tanzania safari journeys — honeymoons, family adventures, photographic trips and slow luxury escapes. Every itinerary is a starting point Hugo tailors entirely around you."
+        title="Tailor-Made Tanzania Safaris"
+        description="Hand-crafted Tanzania safari journeys — honeymoons, family adventures, photographic trips and slow luxury escapes, each tailored around you by Hugo Kinyaki."
         path="/journeys"
         jsonLd={journeysJsonLd}
       />

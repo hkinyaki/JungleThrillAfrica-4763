@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { MessageCircle } from "lucide-react";
+import { whatsappUrl } from "../lib/seo-config";
 
 export default function WhatsAppButton() {
   const [visible, setVisible] = useState(false);
@@ -21,7 +22,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
-      href="https://wa.me/255655260925?text=Hi%20Hugo%2C%20I%27m%20interested%20in%20planning%20a%20safari%20with%20Jungle%20Thrill%20Africa."
+      href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"
       onClick={trackClick}

@@ -4,18 +4,26 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import WhatsAppButton from "../components/whatsapp-button";
 import Seo from "../components/seo";
-import { SITE_ORIGIN, SITE_NAME } from "../lib/seo-config";
+import { SITE_ORIGIN, SITE_NAME, SITE_FOUNDER, SITE_TAGLINE } from "../lib/seo-config";
 import { journeys } from "../data/journeys";
 
 const travelAgencyJsonLd = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
   name: SITE_NAME,
+  alternateName: SITE_TAGLINE,
+  slogan: `Your Personal Safari Insider by ${SITE_FOUNDER}`,
   url: SITE_ORIGIN,
   image: `${SITE_ORIGIN}/og-image.jpg`,
   logo: `${SITE_ORIGIN}/favicon-512.png`,
   description:
-    "Tailor-made Tanzania safaris planned personally by Hugo, a camp manager with 10+ years in the bush. Honeymoon, family, photographic and luxury safaris across the Serengeti, Ngorongoro, Ruaha and Zanzibar.",
+    "Tailor-made Tanzania safaris planned personally by Hugo Kinyaki, a camp manager with 10+ years in the bush. Honeymoon, family, photographic and luxury safaris across the Serengeti, Ngorongoro, Ruaha and Zanzibar.",
+  founder: {
+    "@type": "Person",
+    name: SITE_FOUNDER,
+    jobTitle: "Safari Planner & Camp Manager",
+    url: `${SITE_ORIGIN}/about`,
+  },
   areaServed: "Tanzania",
   knowsAbout: [
     "Tanzania safari",
@@ -39,7 +47,7 @@ const faqs = [
   },
   {
     q: "How much does a Tanzania safari cost?",
-    a: "Our tailor-made safaris typically range from around $11,000 to $26,000 per person, with longer grand journeys reaching higher — it depends on the length of your trip, the season, and the style of camps and lodges you choose. Because every journey is built around you, I'll give you a clear, honest quote with no hidden costs once I understand what you're dreaming of.",
+    a: "My tailor-made safaris typically range from around $11,000 to $26,000 per person, with longer grand journeys reaching higher — it depends on the length of your trip, the season, and the style of camps and lodges you choose. Because every journey is built around you, I'll give you a clear, honest quote with no hidden costs once I understand what you're dreaming of.",
   },
   {
     q: "Is a Tanzania safari safe?",
@@ -73,8 +81,8 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="Jungle Thrill Africa — Your Personal Safari Insider"
-        description="Tailor-made Tanzania safaris planned personally by Hugo — a camp manager with 10+ years in the bush. Honeymoon, family, photographic and luxury safaris across the Serengeti, Ngorongoro, Ruaha and Zanzibar."
+        title="Tanzania Safaris by Hugo Kinyaki | Jungle Thrill Africa"
+        description="Tailor-made Tanzania safaris planned personally by Hugo Kinyaki — a camp manager with 10+ years in the bush. Your safari insider, not an agency."
         path="/"
         jsonLd={[travelAgencyJsonLd, faqJsonLd]}
       />
@@ -115,7 +123,7 @@ export default function HomePage() {
             My Africa.
           </h1>
           <p className="text-cream/70 text-base sm:text-lg max-w-2xl mx-auto mt-6 mb-10 leading-relaxed animate-fade-in-up-delay-2">
-            I'm Hugo — a safari camp manager with over a decade of experience in
+            I'm Hugo Kinyaki — a safari camp manager with over a decade of
             Tanzania's wilderness. When you plan with me, you're planning with
             someone who's here, who cares, and who'll make every day of your trip
             extraordinary.
@@ -125,7 +133,7 @@ export default function HomePage() {
               to="/contact"
               className="group px-8 py-4 bg-gold text-dark font-bold text-sm tracking-[0.15em] uppercase hover:bg-gold-light transition-all duration-300 flex items-center justify-center gap-2"
             >
-              Start Planning
+              Start Planning with Hugo
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
@@ -341,7 +349,7 @@ export default function HomePage() {
             to="/contact"
             className="inline-flex items-center gap-2 mt-12 px-8 py-4 bg-gold text-dark font-bold text-sm tracking-[0.15em] uppercase hover:bg-gold-light transition-all duration-300"
           >
-            Let's Start a Conversation
+            Chat with Hugo
             <ArrowRight size={16} />
           </Link>
         </div>

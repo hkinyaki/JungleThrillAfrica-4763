@@ -23,8 +23,8 @@ export default function DestinationsPage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="Tanzania Safari Destinations — Serengeti, Ngorongoro & More"
-        description="Explore Tanzania's greatest safari destinations — the Serengeti, Ngorongoro Crater, Tarangire, Ruaha, Nyerere and the beaches of Zanzibar — with insider notes from Hugo."
+        title="Tanzania Safari Destinations"
+        description="Tanzania's greatest safari destinations — Serengeti, Ngorongoro, Tarangire, Ruaha, Nyerere and Zanzibar — with insider notes from Hugo Kinyaki."
         path="/destinations"
         jsonLd={destinationsJsonLd}
       />

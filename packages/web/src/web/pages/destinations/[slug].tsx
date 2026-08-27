@@ -3,6 +3,7 @@ import { ArrowRight, ArrowLeft, Star, Calendar, Heart } from "lucide-react";
 import Navbar from "../../components/navbar";
 import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/whatsapp-button";
+import WhatsAppCta from "../../components/whatsapp-cta";
 import Seo from "../../components/seo";
 import { canonicalFor } from "../../lib/seo-config";
 import { getDestination } from "../../data/destinations";
@@ -291,13 +292,19 @@ export default function DestinationDetailPage() {
             Message me about {dest.shortName} and I'll tell you everything you
             need to know — and how to weave it into your perfect trip.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gold text-dark font-bold text-sm tracking-[0.15em] uppercase hover:bg-gold-light transition-all duration-300"
-          >
-            Ask Me About {dest.shortName}
-            <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-col items-center gap-4">
+            <WhatsAppCta
+              message={`Hi Hugo, I'd love to know more about ${dest.shortName} and how to fit it into a Tanzania safari.`}
+              source="destination_cta"
+            />
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 text-cream/50 text-sm hover:text-gold transition-colors duration-300"
+            >
+              Or send me the details in a form
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 

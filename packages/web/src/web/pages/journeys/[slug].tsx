@@ -11,6 +11,7 @@ import {
 import Navbar from "../../components/navbar";
 import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/whatsapp-button";
+import WhatsAppCta from "../../components/whatsapp-cta";
 import Seo from "../../components/seo";
 import { canonicalFor, SITE_NAME } from "../../lib/seo-config";
 import { getJourney } from "../../data/journeys";
@@ -252,13 +253,19 @@ export default function JourneyDetailPage() {
             Message me directly and we'll shape this journey around exactly what
             you're dreaming of.
           </p>
-          <Link
-            href={contactLink}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gold text-dark font-bold text-sm tracking-[0.15em] uppercase hover:bg-gold-light transition-all duration-300"
-          >
-            Plan This Journey
-            <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-col items-center gap-4">
+            <WhatsAppCta
+              message={`Hi Hugo, I'm interested in the ${journey.title} journey (${journey.days} days) and I'd like to start planning.`}
+              source="journey_cta"
+            />
+            <Link
+              href={contactLink}
+              className="inline-flex items-center gap-1.5 text-cream/50 text-sm hover:text-gold transition-colors duration-300"
+            >
+              Or send me the details in a form
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 

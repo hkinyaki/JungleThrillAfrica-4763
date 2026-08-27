@@ -3,8 +3,15 @@ import { ArrowRight, ArrowLeft, Clock } from "lucide-react";
 import Navbar from "../../components/navbar";
 import Footer from "../../components/footer";
 import WhatsAppButton from "../../components/whatsapp-button";
+import WhatsAppCta from "../../components/whatsapp-cta";
 import Seo from "../../components/seo";
-import { canonicalFor, SITE_NAME, absoluteUrl } from "../../lib/seo-config";
+import {
+  canonicalFor,
+  SITE_NAME,
+  SITE_ORIGIN,
+  SITE_FOUNDER,
+  absoluteUrl,
+} from "../../lib/seo-config";
 import { getGuide, guides } from "../../data/guides";
 import { getJourney } from "../../data/journeys";
 import { getDestination } from "../../data/destinations";
@@ -44,7 +51,7 @@ export default function GuideDetailPage() {
     url,
     datePublished: guide.updated,
     dateModified: guide.updated,
-    author: { "@type": "Person", name: "Hugo" },
+    author: { "@type": "Person", name: SITE_FOUNDER, url: `${SITE_ORIGIN}/about` },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -305,13 +312,19 @@ export default function GuideDetailPage() {
             Tell me what you're dreaming of and I'll shape a Tanzania safari
             around you — personally, and with no pressure.
           </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gold text-dark font-bold text-sm tracking-[0.15em] uppercase hover:bg-gold-light transition-all duration-300"
-          >
-            Start a Conversation
-            <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-col items-center gap-4">
+            <WhatsAppCta
+              message={`Hi Hugo, I've just read your guide "${guide.title}" and I'd like to start planning a Tanzania safari.`}
+              source="guide_cta"
+            />
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-1.5 text-cream/50 text-sm hover:text-gold transition-colors duration-300"
+            >
+              Or send me the details in a form
+              <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 

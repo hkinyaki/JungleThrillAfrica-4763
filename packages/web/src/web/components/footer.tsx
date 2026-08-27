@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { CONTACT_EMAIL } from "../lib/seo-config";
 
 export default function Footer() {
   return (
@@ -39,7 +40,7 @@ export default function Footer() {
                 About Hugo
               </Link>
               <Link to="/contact" className="block text-cream/70 hover:text-gold transition-colors text-sm">
-                Plan Your Safari
+                Chat with Hugo
               </Link>
               <Link to="/partners" className="block text-cream/40 hover:text-gold transition-colors text-sm pt-1">
                 For Travel Agents
@@ -61,11 +62,11 @@ export default function Footer() {
                 +255 655 260 925
               </a>
               <a
-                href="mailto:enquiries@junglethrill.africa"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="flex items-center gap-3 text-cream/70 hover:text-gold transition-colors text-sm"
               >
                 <Mail size={16} className="text-gold" />
-                enquiries@junglethrill.africa
+                {CONTACT_EMAIL}
               </a>
               <div className="flex items-center gap-3 text-cream/50 text-sm">
                 <MapPin size={16} className="text-gold" />

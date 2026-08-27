@@ -23,8 +23,8 @@ export default function GuidesPage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="Tanzania Safari Guides & Travel Advice"
-        description="Honest, practical guides to planning a Tanzania safari — the best time to visit the Serengeti, safari costs, honeymoon ideas and a first-timer's guide. Written by Hugo, a Tanzania-based safari host."
+        title="Tanzania Safari Guides & Advice"
+        description="Practical guides to planning a Tanzania safari — best time to visit, costs, honeymoons and first-timer advice, written by Hugo Kinyaki, your safari insider."
         path="/guides"
         jsonLd={guidesJsonLd}
       />

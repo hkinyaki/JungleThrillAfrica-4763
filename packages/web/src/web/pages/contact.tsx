@@ -15,6 +15,13 @@ import Footer from "../components/footer";
 import WhatsAppButton from "../components/whatsapp-button";
 import Seo from "../components/seo";
 import { api } from "../lib/api";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_TEL,
+  SITE_FOUNDER,
+  SITE_NAME,
+  SITE_ORIGIN,
+} from "../lib/seo-config";
 import { getJourney } from "../data/journeys";
 
 export default function ContactPage() {
@@ -107,12 +114,35 @@ export default function ContactPage() {
       .catch(() => {});
   };
 
+  // Only describes what this page actually renders: a contact form, an email
+  // link, a WhatsApp link and Hugo as the person who answers.
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Plan Your Safari with Hugo Kinyaki",
+    url: `${SITE_ORIGIN}/contact`,
+    mainEntity: {
+      "@type": "Person",
+      name: SITE_FOUNDER,
+      jobTitle: "Safari Consultant & Camp Manager",
+      email: `mailto:${CONTACT_EMAIL}`,
+      telephone: CONTACT_PHONE_TEL,
+      url: `${SITE_ORIGIN}/about`,
+      worksFor: {
+        "@type": "TravelAgency",
+        name: SITE_NAME,
+        url: SITE_ORIGIN,
+      },
+    },
+  };
+
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="Plan Your Tanzania Safari — Contact Hugo"
-        description="Tell Hugo what you're dreaming of and he'll personally craft a tailor-made Tanzania safari for you. No obligation, no call-centre — just a real conversation with your safari insider."
+        title="Plan Your Safari with Hugo Kinyaki"
+        description="Tell Hugo Kinyaki what you're dreaming of and he'll shape a tailor-made Tanzania safari around you. WhatsApp or email your safari insider direct."
         path="/contact"
+        jsonLd={contactJsonLd}
       />
       <Navbar />
       <WhatsAppButton />
@@ -199,8 +229,8 @@ export default function ContactPage() {
 
               {/* Email Card — secondary */}
               <a
-                href="mailto:enquiries@junglethrill.africa"
-                aria-label="Email Hugo at enquiries@junglethrill.africa"
+                href={`mailto:${CONTACT_EMAIL}`}
+                aria-label={`Email Hugo at ${CONTACT_EMAIL}`}
                 className="block p-5 bg-surface border border-white/10 hover:border-gold/30 transition-all duration-300"
               >
                 <div className="flex items-center gap-3">
@@ -211,9 +241,7 @@ export default function ContactPage() {
                     <p className="text-cream/80 text-sm font-medium">
                       Prefer email?
                     </p>
-                    <p className="text-gold/80 text-xs">
-                      enquiries@junglethrill.africa
-                    </p>
+                    <p className="text-gold/80 text-xs">{CONTACT_EMAIL}</p>
                   </div>
                 </div>
               </a>
@@ -440,10 +468,10 @@ export default function ContactPage() {
                     Your enquiry comes straight to me and you'll get an email
                     confirmation. Prefer to write directly? Email{" "}
                     <a
-                      href="mailto:enquiries@junglethrill.africa"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="text-gold/60 hover:text-gold"
                     >
-                      enquiries@junglethrill.africa
+                      {CONTACT_EMAIL}
                     </a>
                   </p>
                 </form>

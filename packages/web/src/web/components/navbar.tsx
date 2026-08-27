@@ -143,7 +143,7 @@ export default function Navbar() {
               href="/contact"
               className="ml-4 px-6 py-2.5 bg-gold text-dark text-sm font-bold tracking-[0.1em] uppercase hover:bg-gold-light transition-colors duration-300"
             >
-              Plan Your Safari
+              Chat with Hugo
             </Link>
           </div>
 
@@ -215,7 +215,7 @@ export default function Navbar() {
               href="/contact"
               className="block w-full text-center px-6 py-3 bg-gold text-dark font-bold tracking-[0.1em] uppercase text-sm"
             >
-              Plan Your Safari
+              Chat with Hugo
             </Link>
           </div>
         </div>

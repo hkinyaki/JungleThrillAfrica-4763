@@ -111,8 +111,8 @@ export default function PartnersPage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="Partner With Hugo — Your Independent Eyes on the Ground in Tanzania"
-        description="For travel agents and designers: an independent, agent-loyal partner on the ground in Tanzania who advises honestly, watches over your traveller, and always routes the relationship back to you."
+        title="Partner With Hugo Kinyaki"
+        description="For travel agents: an independent, agent-loyal partner on the ground in Tanzania who advises honestly and always routes the relationship back to you."
         path="/partners"
         image="/images/partners-hero.jpg"
         noindex

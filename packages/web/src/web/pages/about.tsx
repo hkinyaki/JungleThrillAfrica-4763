@@ -4,24 +4,29 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import WhatsAppButton from "../components/whatsapp-button";
 import Seo from "../components/seo";
-import { SITE_ORIGIN, SITE_NAME } from "../lib/seo-config";
+import { SITE_ORIGIN, SITE_NAME, SITE_FOUNDER, CONTACT_EMAIL } from "../lib/seo-config";
 
 const aboutJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Hugo",
+  name: SITE_FOUNDER,
+  givenName: "Hugo",
+  familyName: "Kinyaki",
   jobTitle: "Safari Planner & Camp Manager",
+  url: `${SITE_ORIGIN}/about`,
+  email: `mailto:${CONTACT_EMAIL}`,
   worksFor: { "@type": "TravelAgency", name: SITE_NAME, url: SITE_ORIGIN },
+  knowsLanguage: ["en", "sw"],
   description:
-    "Hugo is a Tanzania-based camp manager with over 10 years in the bush who personally plans every Jungle Thrill Africa safari.",
+    "Hugo Kinyaki is a Tanzania-based camp manager with over 10 years in the bush who personally plans every Jungle Thrill Africa safari.",
 };
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-dark">
       <Seo
-        title="About Hugo — Your Safari Insider in Tanzania"
-        description="Meet Hugo: a Tanzania camp manager with 10+ years in the bush who personally plans every Jungle Thrill Africa safari. Real local knowledge, no call-centre, no middlemen."
+        title="About Hugo Kinyaki — Safari Insider"
+        description="Meet Hugo Kinyaki — a Tanzania camp manager with 10+ years in the bush who plans every safari himself. No call centre, no middlemen, just your insider."
         path="/about"
         jsonLd={aboutJsonLd}
       />
@@ -57,7 +62,8 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-6 lg:px-8">
           <div className="space-y-6 text-cream/75 text-lg leading-relaxed">
             <p>
-              My name is Hugo. I'm a safari camp manager based in Tanzania, and
+              My name is Hugo Kinyaki. I'm a safari camp manager based in
+              Tanzania, and
               I've been working in East African hospitality for over a decade.
             </p>
             <p>
@@ -275,14 +281,14 @@ export default function AboutPage() {
               to="/contact"
               className="group px-8 py-4 bg-gold text-dark font-bold text-sm tracking-[0.15em] uppercase hover:bg-gold-light transition-all duration-300 flex items-center justify-center gap-2"
             >
-              Plan Your Safari
+              Message Hugo Directly
               <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
-              href="mailto:enquiries@junglethrill.africa"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="px-8 py-4 border border-cream/30 text-cream text-sm tracking-[0.15em] uppercase hover:border-gold hover:text-gold transition-all duration-300 text-center"
             >
-              Email Me
+              Email Hugo
             </a>
           </div>
         </div>
