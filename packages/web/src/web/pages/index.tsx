@@ -3,6 +3,10 @@ import { ArrowRight, Compass, Users, Camera, ChevronDown, Phone, Mail, MapPin, C
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import WhatsAppButton from "../components/whatsapp-button";
+import MobileActionBar from "../components/mobile-action-bar";
+import CountUp from "../components/count-up";
+import QuickPickChips from "../components/quick-pick-chips";
+import MigrationMonths from "../components/migration-months";
 import Seo from "../components/seo";
 import { SITE_ORIGIN, SITE_NAME, SITE_FOUNDER, SITE_TAGLINE } from "../lib/seo-config";
 import { journeys } from "../data/journeys";
@@ -88,16 +92,17 @@ export default function HomePage() {
       />
       <Navbar />
       <WhatsAppButton />
+      <MobileActionBar />
 
       {/* ===== HERO ===== */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           <img
             src="/images/hero-sunset.webp"
             alt="Serengeti sunset over the Tanzania plains"
             fetchPriority="high"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover kenburns"
           />
           <div className="hero-gradient absolute inset-0" />
         </div>
@@ -155,9 +160,9 @@ export default function HomePage() {
       </section>
 
       {/* ===== THREE PILLARS ===== */}
-      <section className="py-24 md:py-32 bg-dark">
+      <section className="py-16 md:py-28 bg-dark">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-12 md:gap-16">
+          <div className="grid md:grid-cols-3 gap-12 md:gap-16 reveal-group">
             <PillarCard
               icon={<Compass size={28} />}
               title="Tailor-Made"
@@ -177,12 +182,55 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== STATS BAND (full-bleed cinematic moment 1) ===== */}
+      <section className="band py-20 md:py-28">
+        <div className="absolute inset-0 -z-10">
+          <img
+            src="/images/wildlife.webp"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-[130%] object-cover opacity-25 drift"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-dark via-dark/75 to-dark" />
+        </div>
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <div className="grid grid-cols-3 gap-4 sm:gap-8 text-center reveal-group">
+            <div>
+              <p className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold">
+                <CountUp to={10} suffix="+" />
+              </p>
+              <p className="text-cream/55 text-[10px] sm:text-xs tracking-[0.2em] uppercase mt-2 leading-relaxed">
+                Years in the bush
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold">
+                <CountUp to={6} />
+              </p>
+              <p className="text-cream/55 text-[10px] sm:text-xs tracking-[0.2em] uppercase mt-2 leading-relaxed">
+                Parks &amp; islands I plan around
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-gold">
+                <CountUp to={12} />
+              </p>
+              <p className="text-cream/55 text-[10px] sm:text-xs tracking-[0.2em] uppercase mt-2 leading-relaxed">
+                Journey styles to start from
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== HUGO INTRO ===== */}
-      <section className="py-24 md:py-32 bg-surface">
+      <section className="py-20 md:py-32 bg-surface">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
             {/* Image */}
-            <div className="relative">
+            <div className="relative reveal">
               <div className="aspect-[4/5] overflow-hidden">
                 <img
                   src="/images/hugo-portrait.webp"
@@ -202,7 +250,7 @@ export default function HomePage() {
             </div>
 
             {/* Text */}
-            <div>
+            <div className="reveal">
               <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
                 The Person Behind Your Safari
               </p>
@@ -245,7 +293,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== HOW IT WORKS ===== */}
-      <section className="py-24 md:py-32 bg-dark">
+      <section className="py-20 md:py-32 bg-dark">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
@@ -256,7 +304,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="space-y-12">
+          <div className="space-y-12 reveal-group">
             <StepCard
               number="01"
               title="Tell Me About Your Dream Trip"
@@ -282,7 +330,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== WHY PLAN WITH ME ===== */}
-      <section className="py-24 md:py-32 bg-surface">
+      <section className="py-16 md:py-28 bg-surface">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
@@ -293,7 +341,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 reveal-group">
             <ReasonCard
               icon={<Phone size={20} />}
               title="I'm personally involved in every trip"
@@ -319,13 +367,14 @@ export default function HomePage() {
       </section>
 
       {/* ===== PROMISE SECTION (replaces fake testimonials) ===== */}
-      <section className="py-24 md:py-32 bg-dark relative overflow-hidden">
+      <section className="py-28 md:py-40 bg-dark relative overflow-hidden">
         {/* Background image with overlay */}
         <div className="absolute inset-0">
           <img
             src="/images/serengeti.webp"
-            alt="Serengeti landscape"
-            className="w-full h-full object-cover opacity-20"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-[130%] object-cover opacity-20 drift"
               loading="lazy"
               decoding="async"
           />
@@ -341,7 +390,7 @@ export default function HomePage() {
             will treat you as if you've known each other for years — forgetting
             that you are both strangers to each other."
           </blockquote>
-          <div className="gold-line mx-auto mb-6" />
+          <div className="gold-line mx-auto mb-6 draw-line" />
           <p className="text-gold font-display text-lg">— Hugo</p>
           <p className="text-cream/40 text-sm mt-1">Your safari host in Tanzania</p>
 
@@ -355,8 +404,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ===== WHEN TO COME (interactive) ===== */}
+      <section className="py-20 md:py-28 bg-surface">
+        <div className="max-w-4xl mx-auto px-6 lg:px-8">
+          <div className="mb-10 reveal">
+            <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
+              When To Come
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-cream leading-tight">
+              Where the herds are,{" "}
+              <span className="italic text-cream/70">month by month</span>
+            </h2>
+          </div>
+          <MigrationMonths />
+        </div>
+      </section>
+
       {/* ===== DESTINATIONS PREVIEW ===== */}
-      <section className="py-24 md:py-32 bg-surface">
+      <section className="py-20 md:py-32 bg-dark">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
@@ -367,7 +432,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="rail rail-grid-3 -mx-6 lg:mx-0">
             <DestinationCard
               slug="serengeti"
               image="/images/serengeti.webp"
@@ -401,7 +466,7 @@ export default function HomePage() {
       </section>
 
       {/* ===== JOURNEYS TEASER ===== */}
-      <section className="py-24 md:py-32 bg-dark">
+      <section className="py-20 md:py-32 bg-surface">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
@@ -417,7 +482,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="rail rail-grid-4 -mx-6 lg:mx-0">
             {journeys.slice(0, 4).map((journey) => (
               <Link
                 key={journey.slug}
@@ -458,7 +523,7 @@ export default function HomePage() {
 
       {/* ===== CTA ===== */}
       {/* ===== FAQ ===== */}
-      <section className="py-24 md:py-32 bg-surface">
+      <section className="py-20 md:py-28 bg-dark">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-gold text-xs tracking-[0.3em] uppercase mb-4">
@@ -487,8 +552,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32 bg-dark">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+      <section className="py-24 md:py-32 bg-surface pb-32 md:pb-32">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center reveal">
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-cream mb-6">
             Ready to <span className="italic text-gold">Start?</span>
           </h2>
@@ -512,6 +577,8 @@ export default function HomePage() {
               Email Me
             </a>
           </div>
+
+          <QuickPickChips className="mt-14 text-left sm:text-center sm:flex sm:flex-col sm:items-center" />
         </div>
       </section>
 

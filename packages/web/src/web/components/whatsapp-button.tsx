@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       onClick={trackClick}
-      className="fixed bottom-6 right-6 z-50 group"
+      className="hidden md:block fixed bottom-6 right-6 z-50 group"
       aria-label="Chat on WhatsApp"
     >
       <div className="relative">
