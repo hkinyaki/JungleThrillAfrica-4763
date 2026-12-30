@@ -4,17 +4,27 @@
     "dev": {
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["EXPO_PACKAGER_PROXY_URL"]
+      "passThroughEnv": [
+        "EXPO_PACKAGER_PROXY_URL"
+      ]
     },
     "build": {
-      "dependsOn": ["^build"],
-      "outputs": ["dist/**", "dist-electron/**", ".expo/**"]
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**",
+        "dist-electron/**",
+        ".expo/**"
+      ]
     },
     "lint": {
       "outputs": []
     },
     "typecheck": {
-      "dependsOn": ["^typecheck"],
+      "dependsOn": [
+        "^typecheck"
+      ],
       "outputs": []
     },
     "db:generate": {
@@ -30,5 +40,13 @@
       "cache": false,
       "persistent": true
     }
-  }
+  },
+  "globalPassThroughEnv": [
+    "DATABASE_URL",
+    "DATABASE_AUTH_TOKEN",
+    "RESEND_API_KEY",
+    "TELEGRAM_BOT_TOKEN",
+    "TELEGRAM_CHAT_ID",
+    "ENQUIRIES_ACCESS_KEY"
+  ]
 }

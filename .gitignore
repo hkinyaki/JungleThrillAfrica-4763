@@ -70,5 +70,6 @@ android
 # scripts (local-only provisioning)
 scripts/
 !packages/mobile/scripts/
+!packages/web/scripts/
 packages/mobile/scripts/*
 !packages/mobile/scripts/generate-ios-certs.py
